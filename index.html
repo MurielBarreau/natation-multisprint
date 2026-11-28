@@ -675,6 +675,13 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
 .cLine label input{margin-top:3px;flex-shrink:0}
 .cLine .cMeta{font-size:12.5px;color:var(--muted);font-weight:700;margin:4px 0 0 26px}
 .cLine .cAct{margin:6px 0 0 26px}
+
+/* mode 1 sprint */
+#resTable.one th:nth-child(3),#resTable.one th:nth-child(4),#resTable.one th:nth-child(5),#resTable.one td:nth-child(3),#resTable.one td:nth-child(4),#resTable.one td:nth-child(5){display:none}
+#resTable.one thead tr:first-child,#resTable.one tbody tr:first-child{display:none}
+.cjStart{background:#FFF8E6;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+.cjV .et{color:#D6249F}
+.cjBox .plink{margin-top:6px}
 /* options de récup : une couleur par option */
 .serieBox .sel:nth-child(1){--oc:#2E9E5B;--ot:#E3F5EA}
 .serieBox .sel:nth-child(2){--oc:#E07B10;--ot:#FDEBD5}
@@ -714,14 +721,16 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
   <div class="card chronoBox" id="chronoBox">
     <h2>Chrono<small>2 séries : 25 m crawl sprint / 25 m nage libre récup / 25 m crawl sprint</small><span class="hl20">⏱ Temps et CB comptés sur 20 mètres</span></h2>
 <div class="stepLbl"><span class="stepN">1</span>Mon épreuve</div>
-    <div class="selGrid two" id="modePills"><label class="sel"><input type="radio" name="mode" value="full" onchange="setMode('full')"><span><b>Épreuve complète</b><i>2 séries · 4 sprints</i></span></label><label class="sel"><input type="radio" name="mode" value="half" onchange="setMode('half')"><span><b>Demi-épreuve</b><i>1 série · 2 sprints</i></span></label></div>
+    <div class="selGrid three" id="modePills"><label class="sel"><input type="radio" name="mode" value="one" onchange="setMode('one')"><span><b>1 sprint</b><i>sans récupération</i></span></label><label class="sel"><input type="radio" name="mode" value="half" onchange="setMode('half')"><span><b>Demi-épreuve</b><i>1 série · 2 sprints</i></span></label><label class="sel"><input type="radio" name="mode" value="full" onchange="setMode('full')"><span><b>Épreuve complète</b><i>2 séries · 4 sprints</i></span></label></div>
+    <div id="optWrap">
     <div class="stepLbl"><span class="stepN">2</span>Mes options de récupération</div>
     <div class="serieBox"><div class="serieT">Série 1</div><div class="selGrid three"><label class="sel"><input type="radio" name="opt0" value="1" onchange="setOpt(0,1)"><span><b>Option 1</b><i>récup 3'00 dont 25 m nage libre</i><em>bonus 0</em></span></label><label class="sel"><input type="radio" name="opt0" value="2" onchange="setOpt(0,2)"><span><b>Option 2</b><i>récup 1'30 dont 25 m nage libre</i><em>bonus +30</em></span></label><label class="sel"><input type="radio" name="opt0" value="3" onchange="setOpt(0,3)"><span><b>Option 3</b><i>récup 25 m nage libre</i><em>bonus +50</em></span></label></div></div>
     <div class="serieBox" id="optS2"><div class="serieT">Série 2</div><div class="selGrid three"><label class="sel"><input type="radio" name="opt1" value="1" onchange="setOpt(1,1)"><span><b>Option 1</b><i>récup 3'00 dont 25 m nage libre</i><em>bonus 0</em></span></label><label class="sel"><input type="radio" name="opt1" value="2" onchange="setOpt(1,2)"><span><b>Option 2</b><i>récup 1'30 dont 25 m nage libre</i><em>bonus +30</em></span></label><label class="sel"><input type="radio" name="opt1" value="3" onchange="setOpt(1,3)"><span><b>Option 3</b><i>récup 25 m nage libre</i><em>bonus +50</em></span></label></div></div>
     <p class="small">Tu marques le bonus de ton option pour chaque série effectuée.</p>
-    <div class="stepLbl"><span class="stepN">3</span>Mon contrat du jour</div>
+    </div>
+    <div class="stepLbl"><span class="stepN" id="sn3">3</span>Mon contrat du jour</div>
     <div id="cjBox" class="cjBox"></div>
-    <div class="stepLbl"><span class="stepN">4</span>Je nage et je chronomètre</div>
+    <div class="stepLbl"><span class="stepN" id="sn4">4</span>Je nage et je chronomètre</div>
     <div id="disp">0.00</div>
     <div id="lbl">Prêt — choisis ton option puis lance le sprint 1</div>
     <div class="btnrow">
@@ -774,31 +783,44 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
   <h1 class="t1">Contrats</h1>
   <div class="card ctrFlow">
     <ol class="ctrSteps">
-      <li><b>Je choisis</b> mon contrat</li>
-      <li><b>Je nage</b> : il s'affiche avant le chrono</li>
-      <li><b>Je valide</b> avec mon enseignant</li>
+      <li><b>Je regarde</b> mon contrat du jour</li>
+      <li><b>Je fais</b> au moins 4 essais</li>
+      <li><b>Je le réussis</b> 2 fois : validé !</li>
     </ol>
   </div>
 
   <div class="card">
-    <h2><span class="stepN">1</span>Je choisis mon contrat<small>Un contrat tient les deux bouts : le temps de nage <b>et</b> le nombre de CB sur 20 m.</small></h2>
-    <p class="small" style="margin:0 0 6px;font-weight:800">Proposé d'après ma performance</p>
+    <h2>Mon contrat du jour<small>Ton contrat doit prendre en compte ton temps ET le nombre de CB pour entrer dans le chemin de progression.</small></h2>
     <div id="ctrBox"></div>
-    <div class="orSep"><span>ou</span></div>
-    <p class="small" style="margin:0 0 6px;font-weight:800">Je fixe mon contrat avec mon enseignant</p>
+    <details class="how" style="margin-top:12px">
+      <summary><b>Comment mon contrat est-il calculé ?</b></summary>
+      <ol class="small" style="padding-left:20px;margin:8px 0 0">
+        <li>On prend tes meilleurs sprints (4 au maximum) et on fait la moyenne de leurs temps et de leurs CB.</li>
+        <li>On repère cette moyenne dans le tableau, puis on <b>remonte d'une case</b> pour améliorer le temps : c'est le temps à battre.</li>
+        <li>Un essai est réussi si ton temps est <b>strictement inférieur</b> à ce temps <b>ET</b> si ton nombre de CB est <b>strictement inférieur</b> à ta moyenne de CB.</li>
+        <li>Tu fais <b>au moins 4 essais</b>. Le contrat est <b>validé s'il est réussi 2 fois</b>.</li>
+        <li>Si ta moyenne est à gauche du chemin, la limite de CB est relevée jusqu'au chemin : tu peux augmenter ta fréquence (même nombre de CB, meilleur temps) ou ajouter légèrement des CB pour le rejoindre.</li>
+        <li>À chaque séance, ton contrat est recalculé à partir de tes meilleures performances. Il t'engage à rejoindre le chemin de progression par les cases les plus proches, puis à viser le <b>Bingo ★</b>.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>Je me fixe un contrat<small>Fixé par mon enseignant ou par moi : un temps et un nombre de CB à atteindre. Je coche la case quand il est validé.</small></h2>
     <div class="row2" style="margin-top:0">
       <input type="number" step="0.01" inputmode="decimal" id="cT" placeholder="Temps visé (s)" aria-label="Temps visé en secondes">
       <input type="number" inputmode="numeric" id="cCB" placeholder="CB visés" aria-label="Nombre de CB visés">
     </div>
     <input type="text" id="cTxt" placeholder="Description (facultatif) : ex. 2 sprints à 15,5 s en 18 CB" aria-label="Description du contrat" style="margin-top:8px">
     <button class="printbtn sec" onclick="addContrat()" style="width:100%">Ajouter ce contrat</button>
+    <div id="cList" style="margin-top:8px"></div>
   </div>
 
   <div class="card">
-    <h2><span class="stepN">2</span>Mes contrats<small>Le contrat du jour s'affiche dans Performance, avant le chrono. Je coche la case quand mon enseignant l'a validé.</small></h2>
-    <div id="cList"></div>
+    <h2>Mes séances et mes points<small>À chaque séance, l'application compte mes essais et mes réussites.</small></h2>
+    <div id="sList"></div>
     <div id="cPts" class="msgbox ok"></div>
-    <p class="small">1 contrat validé = 20 pts · 2 contrats = 40 pts · plus de 2 = 50 pts. Il se valide en 1 ou 2 séances, avec ton duo. Toute triche est une « ligne jaune » : l'enseignant peut redemander de vérifier le temps et les CB.</p>
+    <p class="small">1 contrat validé = 20 pts · 2 contrats = 40 pts · plus de 2 = 50 pts. Toute triche est une « ligne jaune » : l'enseignant peut redemander de vérifier le temps et les CB.</p>
   </div>
 
   <div class="card">
@@ -914,6 +936,8 @@ let S=Object.assign({nom:'',sexe:'G',opt:1,t:[null,null,null,null],cb:[null,null
 if(!Array.isArray(S.opt))S.opt=[S.opt||1,S.opt||1];
 if(!S.mode)S.mode='full';
 let C=ld('contrats',[]);
+let H=ld('sprints',[]);
+let SEA=ld('seances',[]);
 let CAR=ld('carnet',[]);
 const savePerf=()=>sv('perf',S);
 let P=Object.assign({prenom:'',nom:'',classe:'',sexe:''},ld('profil',{}));S.sexe=P.sexe;
@@ -927,7 +951,7 @@ function bingoHTML(sx,t,cb,n){
 const heatA=(p,a,sat,l)=>'hsla('+Math.round(12+Math.min(50,Math.max(0,p))/50*105)+','+sat+'%,'+l+'%,'+a+')';
 const heatDeep=p=>'hsl('+Math.round(12+Math.min(50,Math.max(0,p))/50*105)+' 78% 68%)'; /* même dégradé, un peu plus foncé : diagonale 50, 47, 44… */
 const heatDim=p=>'hsl('+Math.round(12+Math.min(50,Math.max(0,p))/50*105)+' 40% 91%)';
-function heroHTML(T){const pct=Math.min(100,Math.round(T.total/(S.mode==='half'?150:300)*100));
+function heroHTML(T){const pct=Math.min(100,Math.round(T.total/({one:50,half:150,full:300}[S.mode]||300)*100));
   return '<div class="hero"><div class="heroTop"><div><span class="hBig">'+T.total+'</span><span class="hU"> pts</span></div><div class="hNote"><span>'+(T.note!==null?T.note:'—')+'</span><small>/20</small></div></div><div class="gauge"><span style="width:'+pct+'%"></span></div><div class="heroSub"><span>'+nS()+' sprints <b>'+T.sum+'</b></span><span>Bonus options <b>+'+T.bonus+'</b></span><span>Contrats <b>+'+T.ct+'</b></span></div></div>';}
 function tilesHTML(){return tilesFrom(S.t,S.cb,[0,1,2,3].map(sc),nS());}
 
@@ -936,21 +960,22 @@ function showTab(n){
   closeSheet();$('toast').classList.remove('show');
   $('scroll').scrollTop=0;
   [1,2,3,4,5].forEach(i=>{$('tab'+i).classList.toggle('hidden',n!==i);const b=$('tabBtn'+i);if(b)b.classList.toggle('active',n===i);});
-  if(n===2){renderContrats();renderObjectif(S.sexe?pathVerdict():null);} if(n===1)renderBarMine(); if(n===3)renderBilan(); if(n===4){renderProfil();renderCarnet();offlineStatus();} if(n===5)coachRender();
+  if(n===2)renderContrats(); if(n===1)renderBarMine(); if(n===3)renderBilan(); if(n===4){renderProfil();renderCarnet();offlineStatus();} if(n===5)coachRender();
 }
 
 /* ---------- Score ---------- */
-const nS=()=>S.mode==='half'?2:4;
+const nOf=m=>m==='one'?1:m==='half'?2:4;
+const nS=()=>nOf(S.mode);
 const sc=i=>i>=nS()?null:scoreOf(S.sexe,S.t[i],S.cb[i]);
 const bonusSeries=(opt,s)=>[0,1].reduce((a,j)=>a+((s[2*j]!==null&&s[2*j+1]!==null)?OPT[opt[j]].bonus:0),0);
 const optTxt=o=>Array.isArray(o)?(o[0]===o[1]?'option '+o[0]:'options '+o[0]+'/'+o[1]):'option '+o;
-const nbOk=()=>C.filter(c=>c.ok).length;
+const nbOk=()=>C.filter(c=>c.ok).length+SEA.filter(c=>c.ref&&sessInfo(c).ok).length;
 const ptsContrats=()=>{const n=nbOk();return n>2?50:n===2?40:n===1?20:0;};
 function totals(){
   const s=[0,1,2,3].map(sc),done=s.filter(x=>x!==null).length,sum=s.reduce((a,x)=>a+(x||0),0);
   const bonus=bonusSeries(S.opt,s),ct=ptsContrats(),total=sum+bonus+ct;
   let note=null;
-  if(done===4&&S.mode!=='half'){note=total>=75?Math.min(20,5+Math.floor((total-75)/15)):(S.opt[0]===1&&S.opt[1]===1?5:null);}
+  if(done===4&&S.mode==='full'){note=total>=75?Math.min(20,5+Math.floor((total-75)/15)):(S.opt[0]===1&&S.opt[1]===1?5:null);}
   return{s,done,sum,bonus,ct,total,note};
 }
 
@@ -972,12 +997,16 @@ function tick(){
 function startTick(){clearInterval(tid);tid=setInterval(tick,100);}
 function onMain(){
   const now=performance.now();
+  if(ph==='done'){
+    if(S.t.slice(0,nS()).some((t,i)=>t>0&&!(S.cb[i]>0))){toast('Saisis d\'abord les CB de chaque sprint');return;}
+    ph='idle';
+  }
   if(ph==='idle'||ph==='rec'||ph==='pause'){
-    if(ph==='idle'){S.t=[null,null,null,null];S.cb=[null,null,null,null];S.manual=false;S.redo=[false,false];k=0;fillInputs();}
+    if(ph==='idle'){archiveS();S.t=[null,null,null,null];S.cb=[null,null,null,null];S.manual=false;S.redo=[false,false];k=0;fillInputs();}
     ph='run';t0=now;tick._v=0;setSeg('vite');$('lbl').textContent='Sprint '+(k+1)+' en cours — Stop à la balise des 5 m';startTick();
   }else if(ph==='run'){
     S.t[k]=+((now-t0)/1000).toFixed(2);
-    if(k===nS()-1){ph='done';clearInterval(tid);setSeg('');$('disp').textContent=S.t[k].toFixed(2);$('lbl').textContent='Épreuve terminée — saisis les CB de chaque sprint';}
+    if(k===nS()-1){ph='done';clearInterval(tid);setSeg('');$('disp').textContent=S.t[k].toFixed(2);$('lbl').textContent=(S.mode==='one'?'Sprint terminé':'Épreuve terminée')+' — saisis les CB de chaque sprint';}
     else{ph=(k%2===0)?'rec':'pause';k++;t0=now;tick._v=0;setSeg('recup');}
     fillInputs();readInputs();
   }
@@ -988,12 +1017,12 @@ function setMode(m){S.mode=m;savePerf();renderPerf(true);}
 function majBtn(){
   document.querySelectorAll('input[name=mode]').forEach(r=>{r.checked=(r.value===S.mode);r.disabled=(ph!=='idle'&&ph!=='done');});
   const b=$('btnMain');
-  b.disabled=(ph==='done');
-  b.textContent=ph==='run'?'Stop sprint '+(k+1):ph==='done'?'Terminé':'Départ sprint '+(k+1);
+  b.disabled=false;
+  b.textContent=ph==='run'?'Stop sprint '+(k+1):ph==='done'?(S.mode==='one'?'Nouveau sprint':'Nouvelle épreuve'):'Départ sprint '+(k+1);
   const anyData=[0,1,2,3].some(i=>S.t[i]>0);
   $('btnReset').disabled=(ph==='idle'&&!anyData);
   $('btnUndo').disabled=!(ph==='run'||anyData);
-  $('btnRedo2').disabled=!(S.mode!=='half'&&(S.t[2]>0||S.t[3]>0||(k>=2&&ph!=='idle')));
+  $('btnRedo2').disabled=!(S.mode==='full'&&(S.t[2]>0||S.t[3]>0||(k>=2&&ph!=='idle')));
   [0,1].forEach(j=>document.querySelectorAll('input[name=opt'+j+']').forEach(r=>{r.checked=(+r.value===S.opt[j]);r.disabled=j===0?(ph!=='idle'&&ph!=='done'):((ph==='run'&&k>=2)||(ph==='rec'&&k===3));}));
 }
 function resetChrono(){
@@ -1043,7 +1072,7 @@ function readInputs(timeEdited){
 }
 function renderPerf(keepInputs){
   majBtn();
-  $('resTable').classList.toggle('half',S.mode==='half');$('optS2').style.display=S.mode==='half'?'none':'';
+  const one=S.mode==='one';$('resTable').classList.toggle('half',S.mode==='half');$('resTable').classList.toggle('one',one);$('optS2').style.display=S.mode==='full'?'':'none';$('optWrap').style.display=one?'none':'';$('sn3').textContent=one?'2':'3';$('sn4').textContent=one?'3':'4';
   for(let i=0;i<4;i++){
     $('o'+i).textContent=String(S.opt[Math.floor(i/2)]);
     const t=S.t[i],c=S.cb[i],s=sc(i);
@@ -1069,66 +1098,108 @@ function cmpPair(a,b,title){
   return '<h3 style="margin-top:0">'+title+'</h3><p class="small">Écart de temps : <b>'+(dt>0?'+':'')+dt.toFixed(2)+' s</b>'+(dc!==null?' · Écart de CB : <b>'+(dc>0?'+':'')+dc+'</b>':'')+'</p><div class="msgbox '+cls+'">'+msg+'</div>';
 }
 function renderCmp(){
-  const h=cmpPair(0,1,'Série 1 : sprint 2 / sprint 1')+(S.mode==='half'?'':cmpPair(2,3,'Série 2 : sprint 4 / sprint 3'));
-  $('cmp').innerHTML=h||'<p class="small">Les écarts apparaissent dès que les temps des 2 sprints d\'une série sont renseignés. (Repères : pas plus de 3 s d\'écart de temps, et un écart de CB ≤ 3.)</p>';
+  const h=S.mode==='one'?'':cmpPair(0,1,'Série 1 : sprint 2 / sprint 1')+(S.mode==='half'?'':cmpPair(2,3,'Série 2 : sprint 4 / sprint 3'));
+  $('cmp').innerHTML=h||(S.mode==='one'?'<p class="small">Avec 1 sprint, il n\'y a pas d\'écart à comparer.</p>':'')||'<p class="small">Les écarts apparaissent dès que les temps des 2 sprints d\'une série sont renseignés. (Repères : pas plus de 3 s d\'écart de temps, et un écart de CB ≤ 3.)</p>';
 }
 
 
-/* ---------- Contrat du jour (chrono) ---------- */
-const cjList=()=>C.map((c,i)=>({c:c,i:i})).filter(x=>x.c.t>0&&x.c.cb>0);
-function cjCur(){const L=cjList();if(!L.length)return null;let x=L.find(y=>y.i===S.cj);if(!x){const nv=L.filter(y=>!y.c.ok),A=nv.length?nv:L;x=A[A.length-1];}return x;}
-function cjMeets(c,t,cb){
-  if(!(t>0&&cb>0))return null;
-  if(S.sexe){const a=scoreOf(S.sexe,t,cb),b=scoreOf(S.sexe,c.t,c.cb);if(a!==null&&b!==null)return a>=b;}
-  return t<=c.t&&cb<=c.cb;
+/* ---------- Séances et contrat du jour ---------- */
+const f1=v=>(+v).toFixed(1).replace('.',',');
+const todayISO=()=>new Date().toISOString().slice(0,10);
+const svSea=()=>{sv('sprints',H);sv('seances',SEA);};
+/* Contrat : moyenne des meilleurs sprints (4 au plus), repérée dans le tableau puis remontée d'une case pour le temps */
+function calcRef(pool){
+  const sx=S.sexe;if(!BAR[sx])return null;const g=BAR[sx];
+  const L=pool.filter(x=>x.t>0&&x.cb>0).map(x=>({t:+x.t,cb:+x.cb,p:scoreOf(sx,x.t,x.cb)||0}));
+  if(!L.length)return null;
+  L.sort((a,b)=>b.p-a.p||a.t-b.t);const B=L.slice(0,4);
+  const tm=B.reduce((a,x)=>a+x.t,0)/B.length,cm=B.reduce((a,x)=>a+x.cb,0)/B.length;
+  const r=g.t.findIndex(x=>tm<=x+1e-9);if(r<0)return null;
+  const up=Math.max(0,r-1),left=Math.round(cm)-g.cb0<r+PATH_L;
+  let cbMax=Math.ceil(cm-1e-9)-1;if(left)cbMax=Math.max(cbMax,g.cb0+up+PATH_L);
+  const j=Math.max(0,cbMax-g.cb0),row=g.rows[up];
+  return{left:left,n:B.length,tm:+tm.toFixed(2),cm:+cm.toFixed(1),tMax:g.t[up],cbMax:cbMax,pts:j<row.length?row[j]:0,inPath:(j>=up+PATH_L&&j<=up+PATH_R),d:j<up+PATH_L?up+PATH_L-j:(j>up+PATH_R?j-up-PATH_R:0)};
 }
-function setCJ(v){S.cj=+v;savePerf();renderCJ();}
-function renderCJ(){
-  const el=$('cjBox');if(!el)return;
-  const cur=cjCur();
-  if(!cur){el.innerHTML='<p class="small" style="margin:0">Pas encore de contrat avec un temps et un nombre de CB. Fixe-le dans l\'onglet Contrats, ou ajoute « Mon contrat » depuis le Bilan : il apparaîtra ici.</p>';return;}
-  const c=cur.c,n=nS(),L=cjList();let ok=0,pills='';
-  const pts=S.sexe?scoreOf(S.sexe,c.t,c.cb):null;
-  for(let i=0;i<n;i++){
-    const t=S.t[i],cb=S.cb[i],m=cjMeets(c,t,cb);
-    if(m===null){pills+='<span class="cjP'+(t>0?' wait':'')+'">S'+(i+1)+(t>0?' · saisis les CB':' · —')+'</span>';}
-    else{if(m)ok++;pills+='<span class="cjP '+(m?'ok':'ko')+'">S'+(i+1)+' · '+(m?'✓ atteint':'✗ pas encore')+'</span>';}
-  }
-  let h='';
-  if(L.length>1)h+='<select id="cjSel" onchange="setCJ(this.value)" aria-label="Choisir mon contrat du jour">'+L.map(x=>'<option value="'+x.i+'"'+(x.i===cur.i?' selected':'')+'>'+esc((x.c.txt||'Contrat').slice(0,60))+(x.c.ok?' ✓':'')+'</option>').join('')+'</select>';
-  h+='<div class="cjV">'+c.cb+' CB en '+(+c.t).toFixed(1)+' s'+(pts!==null?' · '+pts+' pts':'')+'</div>';
-  h+='<div class="small">'+(S.mode==='half'?'Demi-épreuve : reproduis ou améliore cette performance <b>2 fois</b>.':'Épreuve complète : reproduis ou améliore cette performance <b>4 fois</b>.')+' Un sprint compte quand il rapporte autant de points ou plus.</div>';
-  h+='<div class="cjRow">'+pills+'</div><div class="small"><b>'+ok+' / '+n+'</b> sprint'+(n>1?'s':'')+' atteint'+(ok>1?'s':'')+'</div>';
-  if(c.ok)h+='<div class="msgbox ok">Contrat validé ✓</div>';
-  else if(ok===n)h+='<div class="msgbox ok">Bravo : tu as reproduit ton contrat '+n+' fois !</div><button class="printbtn" onclick="toggleContrat('+cur.i+')">Valider ce contrat</button>';
-  el.innerHTML=h;
+const meets=(ref,x)=>!!ref&&x.t>0&&x.cb>0&&x.t<ref.tMax-1e-9&&x.cb<=ref.cbMax;
+function archiveS(sid){
+  sid=sid||curSess().id;let n=0;
+  for(let i=0;i<nS();i++){if(S.t[i]>0&&S.cb[i]>0){H.push({sid:sid,d:todayISO(),t:+S.t[i],cb:+S.cb[i]});S.t[i]=null;S.cb[i]=null;n++;}}
+  if(n){svSea();savePerf();fillInputs();}
 }
+function curSess(){
+  const td=todayISO();let c=SEA[SEA.length-1],ch=false;
+  if(c&&!c.closed&&c.d!==td){archiveS(c.id);c.closed=true;ch=true;}
+  c=SEA[SEA.length-1];
+  if(!c||c.closed){c={id:Date.now(),d:td,ref:calcRef(H),closed:false};SEA.push(c);ch=true;}
+  else if(!c.ref&&H.length&&!H.some(x=>x.sid===c.id)){const r=calcRef(H);if(r){c.ref=r;ch=true;}}
+  if(ch)svSea();
+  return c;
+}
+function attempts(c){
+  const A=H.filter(x=>x.sid===c.id).map(x=>({t:x.t,cb:x.cb}));
+  if(c===SEA[SEA.length-1]&&!c.closed)for(let i=0;i<nS();i++)A.push({t:+S.t[i]||0,cb:+S.cb[i]||0});
+  return A;
+}
+function sessInfo(c){
+  const A=attempts(c).filter(x=>x.t>0&&x.cb>0),n=A.length,sc=c.ref?A.filter(x=>meets(c.ref,x)).length:0;
+  return{n:n,s:sc,ok:!!c.ref&&n>=4&&sc>=2};
+}
+function resetChronoQuiet(){clearInterval(tid);ph='idle';k=0;S.manual=false;S.redo=[false,false];setSeg('');$('disp').textContent='0.00';$('lbl').textContent='Prêt — choisis ton option puis lance le sprint 1';fillInputs();}
+function endSeance(){
+  const c=curSess();
+  if(S.t.slice(0,nS()).some((t,i)=>t>0&&!(S.cb[i]>0))){toast('Saisis d\'abord les CB de chaque sprint');return;}
+  if(!attempts(c).some(x=>x.t>0&&x.cb>0)){toast('Aucun sprint dans cette séance');return;}
+  if(!confirm('Terminer la séance ? Ton contrat sera recalculé à partir de tes meilleures performances.'))return;
+  archiveS(c.id);c.closed=true;svSea();resetChronoQuiet();curSess();
+  readInputs();renderContrats();toast('Séance terminée : voici ton nouveau contrat');
+}
+function cjHTML(){
+  if(!S.sexe)return '<p class="small" style="margin:0">Choisis ton genre dans ton profil : le barème en dépend.</p>';
+  const c=curSess(),ref=c.ref,A=attempts(c);
+  const pills=A.map((x,i)=>{if(!(x.t>0))return '';if(!(x.cb>0))return '<span class="cjP wait">Essai '+(i+1)+' · saisis les CB</span>';
+    const m=meets(ref,x);return '<span class="cjP '+(ref?(m?'ok':'ko'):'')+'">Essai '+(i+1)+' · '+x.t.toFixed(2)+' s · '+x.cb+' CB'+(ref?(m?' ✓':' ✗'):'')+'</span>';}).join('');
+  const endBtn='<button class="plink" onclick="endSeance()">Terminer la séance</button>';
+  if(!ref)return '<div class="cjStart"><b>Séance de départ</b><br>Nage au moins 4 sprints : ils servent de référence. Ensuite, touche « Terminer la séance » pour obtenir ton premier contrat.</div>'+(pills?'<div class="cjRow">'+pills+'</div>':'')+endBtn;
+  const n=A.filter(x=>x.t>0&&x.cb>0).length,sc=A.filter(x=>meets(ref,x)).length,ok=n>=4&&sc>=2;
+  let h='<div class="cjV">Moins de <b>'+f1(ref.tMax)+' s</b> <span class="et">ET</span> <b>'+ref.cbMax+' CB</b> maximum</div>';
+  h+='<div class="small">Référence : moyenne de tes '+ref.n+' meilleur'+(ref.n>1?'s':'')+' sprint'+(ref.n>1?'s':'')+' ('+f1(ref.tm)+' s · '+f1(ref.cm)+' CB), une case plus haut pour le temps. Case visée : <b>'+ref.pts+' pts</b> · '+(ref.inPath?'dans le chemin de progression.':'à '+ref.d+' colonne'+(ref.d>1?'s':'')+' du chemin de progression.')+'</div>';
+  if(ref.left)h+='<div class="small" style="margin-top:4px">Tu es à gauche du chemin : augmente ta fréquence (même nombre de CB, meilleur temps) ou ajoute légèrement des CB pour rejoindre le chemin.</div>';
+  h+='<div class="cjRow">'+pills+'</div><div class="small"><b>'+n+' / 4</b> essais minimum · <b>'+sc+' / 2</b> réussites</div>';
+  if(ok)h+='<div class="msgbox ok">Contrat validé ✓ : réussi '+sc+' fois sur '+n+' essais.</div>';
+  else if(n>=4)h+='<div class="msgbox ko">Encore un effort : il te faut 2 réussites.</div>';
+  else h+='<div class="small" style="margin-top:6px">Encore '+(4-n)+' essai'+(4-n>1?'s':'')+' à faire.</div>';
+  return h+endBtn;
+}
+function renderCJ(){const el=$('cjBox');if(el)el.innerHTML=cjHTML();}
 
-/* ---------- Contrats ---------- */
+/* Contrats fixés à la main (par l'enseignant ou par l'élève) */
 function addContrat(){
   const txt=$('cTxt').value.trim(),t=num($('cT').value),cb=num($('cCB').value);
   if(!txt&&!(t>0&&cb>0)){toast('Renseigne le temps et les CB, ou décris ton contrat');return;}
-  C.push({txt:txt||('Contrat : '+cb+' CB en '+(+t).toFixed(1)+' s'),t,cb,ok:false});sv('contrats',C);if(t>0&&cb>0){S.cj=C.length-1;savePerf();}$('cTxt').value='';$('cT').value='';$('cCB').value='';renderContrats();
+  C.push({txt:txt||('Contrat : '+cb+' CB en '+(+t).toFixed(1)+' s'),t:t,cb:cb,ok:false});sv('contrats',C);
+  $('cT').value='';$('cCB').value='';$('cTxt').value='';renderContrats();
 }
-function toggleContrat(i){C[i].ok=!C[i].ok;sv('contrats',C);renderContrats();}
-function delContrat(i){if(!confirm('Supprimer ce contrat ?'))return;C.splice(i,1);sv('contrats',C);if(S.cj===i)S.cj=null;else if(S.cj>i)S.cj--;savePerf();renderContrats();}
+function toggleContrat(i){if(!C[i])return;C[i].ok=!C[i].ok;sv('contrats',C);renderContrats();}
+function delContrat(i){C.splice(i,1);sv('contrats',C);renderContrats();}
 function renderContrats(){
-  const cur=cjCur();
-  $('cList').innerHTML=C.length?C.map((c,i)=>{const hasTC=c.t>0&&c.cb>0,isCur=!!cur&&cur.i===i;
-    return '<div class="cLine'+(c.ok?' ok':'')+'"><div class="cTop"><label><input type="checkbox" '+(c.ok?'checked':'')+' onchange="toggleContrat('+i+')"> <span>'+esc(c.txt||'Contrat')+(isCur&&!c.ok?'<span class="tagJ">Contrat du jour</span>':'')+'</span></label><button class="btn-s warn" onclick="delContrat('+i+')" aria-label="Supprimer">✕</button></div>'
-    +(hasTC?'<div class="cMeta">'+c.cb+' CB en '+(+c.t).toFixed(1)+' s'+(c.ok?' · validé ✓':'')+'</div>':(c.ok?'<div class="cMeta">validé ✓</div>':''))
-    +(hasTC&&!c.ok&&!isCur?'<div class="cAct"><button class="btn-s" onclick="setCJ('+i+');renderContrats()">En faire mon contrat du jour</button></div>':'')+'</div>';}).join(''):'<p class="small">Aucun contrat pour l\'instant : choisis-en un ci-dessus.</p>';
-  renderCJ();$('cPts').innerHTML='<b>'+nbOk()+'</b> contrat(s) validé(s) = <b>'+ptsContrats()+' pts</b>';
+  const e1=$('ctrBox');if(e1)e1.innerHTML=cjHTML();
+  const cur=curSess();
+  const L=SEA.map(c=>({c:c,i:sessInfo(c)})).filter(x=>x.i.n>0||x.c===cur).reverse();
+  $('sList').innerHTML=L.map(x=>{const c=x.c,inf=x.i,isCur=c===cur;
+    const ctr=c.ref?'moins de '+f1(c.ref.tMax)+' s et '+c.ref.cbMax+' CB maximum':'séance de départ (pas de contrat)';
+    return '<div class="cLine'+(inf.ok?' ok':'')+'"><div class="cTop"><b>'+fdate(c.d)+'</b><span>'+(isCur?'<span class="tagJ">en cours</span>':'')+(inf.ok?' <b style="color:#1F6B3A">validé ✓</b>':'')+'</span></div><div class="cMeta" style="margin-left:0">'+ctr+'</div><div class="cMeta" style="margin-left:0">'+inf.n+' essai'+(inf.n>1?'s':'')+(c.ref?' · '+inf.s+' réussite'+(inf.s>1?'s':''):'')+'</div></div>';}).join('')||'<p class="small">Aucune séance pour l\'instant.</p>';
+  $('cList').innerHTML=C.length?C.map((c,i)=>'<div class="cLine'+(c.ok?' ok':'')+'"><div class="cTop"><label><input type="checkbox" '+(c.ok?'checked':'')+' onchange="toggleContrat('+i+')"> <span>'+esc(c.txt||'Contrat')+'</span></label><button class="btn-s warn" onclick="delContrat('+i+')" aria-label="Supprimer">✕</button></div>'+(c.t>0&&c.cb>0?'<div class="cMeta">'+c.cb+' CB en '+(+c.t).toFixed(1)+' s'+(c.ok?' · validé ✓':'')+'</div>':(c.ok?'<div class="cMeta">validé ✓</div>':''))+'</div>').join(''):'<p class="small">Aucun contrat fixé pour l\'instant.</p>';
+  $('cPts').innerHTML='<b>'+nbOk()+'</b> contrat(s) validé(s) = <b>'+ptsContrats()+' pts</b>';
 }
 
 /* ---------- Bilan ---------- */
 function renderBilan(){
   const T=totals();
   $('heroB').innerHTML=heroHTML(T);$('tilesB').innerHTML=tilesHTML();$('bingoB').innerHTML=bingoHTML(S.sexe,S.t,S.cb,nS());
-  $('bilanNote').innerHTML=T.note!==null?'':'<div class="msgbox ko">'+(S.mode==='half'?'Demi-épreuve : pas de note /20, qui se calcule sur l\'épreuve complète.':T.done<4?'La note s\'affiche quand les 4 sprints sont renseignés.':'Moins de 75 pts : note à définir avec ton enseignant.')+'</div>';
+  $('bilanNote').innerHTML=T.note!==null?'':'<div class="msgbox ko">'+(S.mode!=='full'?(S.mode==='one'?'1 sprint':'Demi-épreuve')+' : pas de note /20, qui se calcule sur l\'épreuve complète.':T.done<4?'La note s\'affiche quand les 4 sprints sont renseignés.':'Moins de 75 pts : note à définir avec ton enseignant.')+'</div>';
   const L=[],ok=[0,1,2,3].filter(i=>T.s[i]!==null);
   if(ok.length){const best=ok.reduce((a,i)=>T.s[i]>T.s[a]?i:a,ok[0]);L.push('Ton meilleur sprint : le <b>sprint '+(best+1)+'</b> ('+T.s[best]+' pts).');}
-  (S.mode==='half'?[[0,1]]:[[0,1],[2,3]]).forEach(([a,b],n)=>{if(!(S.t[a]>0&&S.t[b]>0))return;
+  (S.mode==='one'?[]:S.mode==='half'?[[0,1]]:[[0,1],[2,3]]).forEach(([a,b],n)=>{if(!(S.t[a]>0&&S.t[b]>0))return;
     const dt=Math.abs(S.t[b]-S.t[a]),dc=(S.cb[a]>0&&S.cb[b]>0)?Math.abs(S.cb[b]-S.cb[a]):0,o=S.opt[n],stab=dt<=STAB.t&&dc<=STAB.cb;
     L.push(stab?(o<3?'Série '+(n+1)+' : écart de temps sous 3 s en option '+o+' → tu peux tenter l\'option '+(o+1)+' (bonus +'+(OPT[o+1].bonus-OPT[o].bonus)+' pts).':'Série '+(n+1)+' : option 3 tenue avec moins de 3 s d\'écart, bravo.'):(o>1?'Série '+(n+1)+' : plus de 3 s d\'écart entre tes 2 sprints → l\'option '+(o-1)+' te laisse plus de récupération.':'Série '+(n+1)+' : plus de 3 s d\'écart entre tes 2 sprints : concentre-toi sur la régularité (CP3).'));});
   $('bilanTxt').innerHTML=L.length?'<ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p class="small">Fais ta performance pour obtenir ton bilan.</p>';
@@ -1158,12 +1229,13 @@ function openCarnet(){
   if(!nomProfil()||!P.sexe){openProfil();return;}
   const fd=d=>{const p=String(d).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d;};
   const perf=recordCard()+badgesHTML(true)+(CAR.length?CAR.map((e,i)=>perfCard(e,i,true)).join(''):'<p>Aucune performance enregistrée.</p>');
-  const ctr=C.length?'<table><tr><th>Contrat</th><th>Temps visé</th><th>CB visés</th><th>Validé</th></tr>'+C.map(c=>'<tr><td style="text-align:left">'+esc(c.txt||'Contrat')+'</td><td>'+(c.t>0?c.t+' s':'—')+'</td><td>'+(c.cb>0?c.cb:'—')+'</td><td>'+(c.ok?'✓':'—')+'</td></tr>').join('')+'</table><p><b>'+nbOk()+'</b> contrat(s) validé(s) = <b>'+ptsContrats()+' pts</b></p>':'<p>Aucun contrat pour l\'instant.</p>';
+  const ctr=SEA.some(c=>sessInfo(c).n>0)?'<table><tr><th>Séance</th><th>Contrat</th><th>Essais</th><th>Réussites</th><th>Validé</th></tr>'+SEA.filter(c=>sessInfo(c).n>0).map(c=>{const i=sessInfo(c);return '<tr><td>'+fdate(c.d)+'</td><td style="text-align:left">'+(c.ref?'moins de '+f1(c.ref.tMax)+' s et '+c.ref.cbMax+' CB max':'séance de départ')+'</td><td>'+i.n+'</td><td>'+(c.ref?i.s:'—')+'</td><td>'+(i.ok?'✓':'—')+'</td></tr>';}).join('')+'</table>':'<p>Aucune séance pour l\'instant.</p>';
+  const ctrL=(C.length?'<p><b>Contrats fixés</b></p><ul>'+C.map(c=>'<li>'+esc(c.txt||'Contrat')+(c.ok?' — validé ✓':'')+'</li>').join('')+'</ul>':'')+'<p><b>'+nbOk()+'</b> contrat(s) validé(s) = <b>'+ptsContrats()+' pts</b></p>';
   renderBilan();
   let evo='';if(CAR.length>=2){const a=CAR[CAR.length-1],b=CAR[0],d=b.total-a.total;evo='<p>Évolution entre ma première et ma dernière performance : <b>'+(d>0?'+':'')+d+' pts</b> ('+a.total+' → '+b.total+').</p>';}
   const T=totals();
   const content='<h2>Mon carnet d\'entraînement · Natation Multisprint</h2><p><strong>'+esc(nomProfil())+'</strong>'+(P.classe?' · '+esc(P.classe):'')+' · '+new Date().toLocaleDateString('fr-FR')+'</p>'+
-   '<h3 class="secP">Mes performances</h3>'+perf+'<h3 class="secP">Mon plan d\'entraînement : mes contrats</h3>'+ctr+
+   '<h3 class="secP">Mes performances</h3>'+perf+'<h3 class="secP">Mon plan d\'entraînement : mes contrats</h3>'+ctr+ctrL+
    '<h3 class="secP">Mon bilan</h3>'+(T.done?heroHTML(T)+tilesHTML():'')+evo+$('bilanTxt').innerHTML+
    '<p class="sheetFoot">© Muriel Barreau, CEDREPS, 2026 — Licence CC BY-NC 4.0 : creativecommons.org/licenses/by-nc/4.0/deed.fr</p>';
   lastCarnet=content;
@@ -1192,11 +1264,11 @@ function stabChart(title,vals,dec,tol,unit,best){
 function tilesFrom(t,cb,s,n){n=n||4;return '<div class="tiles" style="grid-template-columns:repeat('+n+',1fr)">'+[0,1,2,3].slice(0,n).map(i=>'<div class="stile" style="'+(s[i]==null?'':'background:'+heat(s[i]))+'"><b>S'+(i+1)+'</b><span>'+(t[i]>0?(+t[i]).toFixed(2)+' s':'— s')+'</span><span>'+(cb[i]>0?cb[i]+' CB':'— CB')+'</span><strong>'+(s[i]==null?'—':s[i]+' pts')+'</strong></div>').join('')+'</div>';}
 function badgeStatus(){
   const rg=a=>a.length>1?Math.max(...a)-Math.min(...a):0;let bingo=false,path=false,stab=false,rec=false;
-  CAR.forEach(e=>{const n=e.mode==='half'?2:4,t=[],c=[],f=[];
+  CAR.forEach(e=>{const n=nOf(e.mode),t=[],c=[],f=[];
     for(let i=0;i<n;i++){if(isBingo(e.sexe,e.t[i],e.cb[i]))bingo=true;if(e.t[i]>0&&e.cb[i]>0){t.push(+e.t[i]);c.push(+e.cb[i]);f.push(freqOf(e.t[i],e.cb[i]));}}
     const V=pathVerdictFor(e.sexe,e.t,e.cb,n);if(V&&V.pos==='P')path=true;
     if(t.length>=2&&rg(t)<=STAB.t&&rg(c)<=STAB.cb&&rg(f)<=STAB.f)stab=true;});
-  if(CAR.length>=2){const best=e=>Math.min(...e.t.slice(0,e.mode==='half'?2:4).filter(x=>x>0).map(Number));const b0=best(CAR[0]),pv=Math.min(...CAR.slice(1).map(best));rec=isFinite(b0)&&isFinite(pv)&&b0<pv;}
+  if(CAR.length>=2){const best=e=>Math.min(...e.t.slice(0,nOf(e.mode)).filter(x=>x>0).map(Number));const b0=best(CAR[0]),pv=Math.min(...CAR.slice(1).map(best));rec=isFinite(b0)&&isFinite(pv)&&b0<pv;}
   return[{c:'b1',ic:'★',lab:'Bingo',sub:'un sprint à 100 pts',ok:bingo},{c:'b2',ic:'↗',lab:'Sur le chemin',sub:'dans le chemin',ok:path},{c:'b3',ic:'≈',lab:'Stable',sub:'sprints réguliers',ok:stab},{c:'b4',ic:'▲',lab:'Record battu',sub:'nouveau meilleur temps',ok:rec}];
 }
 function badgesHTML(onlyEarned){
@@ -1204,18 +1276,18 @@ function badgesHTML(onlyEarned){
   return '<p class="small" style="margin:0 0 10px;font-weight:800">Mes badges</p><div class="medals"'+(onlyEarned?' style="grid-template-columns:repeat('+B_.length+',minmax(0,90px));justify-content:start"':'')+'>'+B_.map(b=>'<div class="medal '+b.c+(b.ok?'':' off')+'"><div class="mdRib"><i></i><i></i></div><div class="mdDisc"><span class="mdIc">'+b.ic+'</span></div><div class="mdLab">'+b.lab+'</div><div class="mdSub">'+(b.ok?'obtenu':b.sub)+'</div></div>').join('')+'</div>';
 }
 function perfInner(e){
-  const n=e.mode==='half'?2:4,tt=e.t.map((x,j)=>j<n&&x>0?+x:null),cc=e.cb.map((x,j)=>j<n&&x>0?+x:null),f=tt.map((t,j)=>freqOf(t,cc[j]));
+  const n=nOf(e.mode),tt=e.t.map((x,j)=>j<n&&x>0?+x:null),cc=e.cb.map((x,j)=>j<n&&x>0?+x:null),f=tt.map((t,j)=>freqOf(t,cc[j]));
   let best=-1;tt.forEach((x,j)=>{if(x!==null&&(best<0||x<tt[best]))best=j;});
   const bh=best>=0?'<div class="bestBox"><span class="bk">★ Meilleur sprint</span><span class="bv">S'+(best+1)+' · <b>'+tt[best].toFixed(2)+' s</b></span><span>'+(cc[best]!==null?cc[best]+' CB':'— CB')+'</span><span>'+(f[best]!==null?'fréquence <b>'+f[best]+'</b> cycles/min':'')+'</span></div>':'';
   return bh+tilesFrom(e.t,e.cb,e.s,n)+bingoHTML(e.sexe,e.t,e.cb,n)+'<div class="charts">'+stabChart('Temps (s)',tt,2,STAB.t,'s',best)+stabChart('Coups de bras (CB)',cc,0,STAB.cb,'CB',-1)+stabChart('Fréquence (cycles/min)',f,1,STAB.f,'cy/min',-1)+'</div><p class="small" style="margin:0">Zone verte = zone de stabilité (écart max : 3 s, 3 CB, 3 cycles/min). Point vert : sprint dans la zone ; point orange : sprint en dehors.</p><p class="perfSum">Bonus +'+e.bonus+' · Contrats +'+e.ct+' · <b>Total '+e.total+' pts</b>'+(e.note!==null?' · <b>note '+e.note+'/20</b>':'')+'</p>';
 }
 function perfCard(e,i,pdf){
-  const half=e.mode==='half',lab=esc(optTxt(e.opt))+(half?' · demi-épreuve':'')+(e.redo&&e.redo[0]?' · série 1 refaite':'')+(e.redo&&e.redo[1]?' · série 2 refaite':'')+(e.manual?' · saisie à la main':'');
+  const half=e.mode==='half',lab=(e.mode==='one'?'1 sprint':esc(optTxt(e.opt))+(half?' · demi-épreuve':''))+(e.redo&&e.redo[0]?' · série 1 refaite':'')+(e.redo&&e.redo[1]?' · série 2 refaite':'')+(e.manual?' · saisie à la main':'');
   if(pdf)return '<div class="perfCard"><div class="perfHead"><div><b>'+fdate(e.d)+'</b> · '+lab+'</div></div>'+perfInner(e)+'</div>';
   return '<details class="perfCard"><summary><span class="pcInfo"><b>'+fdate(e.d)+'</b><small>'+lab+'</small></span><span class="pcPts"><b>'+e.total+'</b> pts</span></summary><div class="pcBody">'+perfInner(e)+'<button class="btn-s warn" onclick="delCar('+i+')" style="margin-top:10px">✕ Supprimer cette performance</button></div></details>';
 }
 function recordCard(){
-  let b=null;CAR.forEach(e=>e.t.forEach((t,j)=>{if(j<(e.mode==='half'?2:4)&&t>0&&(!b||t<b.t))b={t:+t,cb:e.cb[j],d:e.d,j};}));
+  let b=null;CAR.forEach(e=>e.t.forEach((t,j)=>{if(j<(nOf(e.mode))&&t>0&&(!b||t<b.t))b={t:+t,cb:e.cb[j],d:e.d,j};}));
   if(!b)return '';const f=freqOf(b.t,b.cb);
   return '<div class="recordCard"><div class="rk">★ Mon record sur un sprint</div><div class="rv">'+b.t.toFixed(2)+' s</div><div class="rs">'+(b.cb>0?b.cb+' CB':'')+(f!==null?' · fréquence '+f+' cycles/min':'')+' · sprint '+(b.j+1)+' du '+fdate(b.d)+'</div></div>';
 }
@@ -1247,15 +1319,9 @@ function pathVerdictFor(sx,T,CB,n){
   return{pos:d<-2.5?'L':(d>2.5?'R':'P'),tb,cb,fm:Math.round(cb*300/tb)/10};
 }
 const pathVerdict=()=>S.sexe?pathVerdictFor(S.sexe,S.t,S.cb,nS()):null;
-function addObjectif(t,cb,txt){
-  const label=txt||('Objectif : '+t.toFixed(1)+' s en '+cb+' CB');
-  if(C.some(c=>c.txt===label)){toast('Déjà dans tes contrats');return;}
-  C.push({txt:label,t:+t.toFixed(1),cb:cb,ok:false});sv('contrats',C);S.cj=C.length-1;savePerf();renderCJ();toast('Ajouté dans tes contrats');
-}
 function renderObjectif(V){
-  const bx=$('objBox'),cx=$('ctrBox');if(!bx&&!cx)return;
-  const put=h=>{if(bx)bx.innerHTML=h;if(cx)cx.innerHTML=h;};
-  if(!S.sexe||!V){put('<p class="small">Renseigne tes sprints pour obtenir ton défi et ton contrat.</p>');return;}
+  const bx=$('objBox');if(!bx)return;
+  if(!S.sexe||!V){bx.innerHTML='<p class="small">Renseigne tes sprints pour obtenir ton défi.</p>';return;}
   const g=BAR[S.sexe];let best=null;
   for(let i=0;i<nS();i++){
     const t=+S.t[i],c=+S.cb[i];if(!(t>0&&c>0))continue;
@@ -1264,16 +1330,13 @@ function renderObjectif(V){
     const d=j<lo?lo-j:(j>hi?j-hi:0),pts=scoreOf(S.sexe,t,c)||0,side=j<lo?'L':(j>hi?'R':'P');
     if(!best||d<best.d||(d===best.d&&pts>best.pts))best={i:i,t:t,cb:Math.round(c),d:d,pts:pts,side:side};
   }
-  if(!best){put('<p class="small">Ton temps est au-delà du tableau : commence par raccourcir ton temps.</p>');return;}
-  const f=Math.round(best.cb*300/best.t)/10,n=best.i+1,pl=best.d>1?'s':'';
+  if(!best){bx.innerHTML='<p class="small">Ton temps est au-delà du tableau : commence par raccourcir ton temps.</p>';return;}
+  const n=best.i+1,pl=best.d>1?'s':'';
   let titre,intro,conseil;
   if(best.side==='P'){titre='Monte le long de la flèche';intro='Ton sprint n°'+n+' est dans le chemin de progression : c\'est ta référence.';conseil='Pour progresser, monte le long de la flèche.';}
   else if(best.side==='L'){titre='Augmente ta fréquence';intro='Ton sprint n°'+n+' est le plus proche du chemin ('+best.d+' colonne'+pl+' à gauche).';conseil='Pour t\'en rapprocher, augmente ta fréquence en gardant le même nombre de CB.';}
   else{titre='Diminue tes CB';intro='Ton sprint n°'+n+' est le plus proche du chemin ('+best.d+' colonne'+pl+' à droite).';conseil='Pour t\'en rapprocher, diminue ton nombre de CB en gardant ta fréquence.';}
-  const txt=best.cb+' CB en '+best.t.toFixed(1)+' s';
-  window._obj={t:best.t,cb:best.cb,txt:'Contrat : reproduire 4 fois ou améliorer '+txt};
-  if(bx)bx.innerHTML='<div class="defiCard '+best.side+'"><div class="objT">'+titre+'</div>'+intro+'<br>'+conseil+'</div><button class="printbtn" style="width:100%;margin-top:10px" onclick="showTab(2)">Fixer mon contrat →</button>';
-  if(cx)cx.innerHTML='<div class="objCard"><div class="objT">Reproduire 4 fois ou améliorer</div><div class="objV"><b>'+best.cb+' CB</b> en <b>'+best.t.toFixed(1)+' s</b></div><div class="objS">fréquence ≈ '+f+' cycles/min · <b>'+best.pts+' pts</b> le sprint</div><div class="objB">Ta référence : le sprint n°'+n+'. Réussis <b>4 sprints à '+best.pts+' pts ou plus</b> : reproduis cette performance 4 fois, ou fais mieux.</div><button class="printbtn" onclick="addObjectif(_obj.t,_obj.cb,_obj.txt)">Ajouter à mes contrats</button></div>';
+  bx.innerHTML='<div class="defiCard '+best.side+'"><div class="objT">'+titre+'</div>'+intro+'<br>'+conseil+'</div><button class="printbtn" style="width:100%;margin-top:10px" onclick="showTab(2)">Voir mon contrat du jour →</button>';
 }
 function drawPathArrow(){
   const w=$('barWrap'),svg=$('pathSvg');if(!w||!svg)return;
@@ -1287,7 +1350,7 @@ function renderBarMine(){
   if(!S.sexe){$('barMine').innerHTML='<p class="small">Choisis ton genre (fille ou garçon) dans ton profil pour voir le barème qui te correspond.</p>';return;}
   const F=S.sexe==='F',g=BAR[S.sexe],n=20,hits={};
   [0,1,2,3].slice(0,nS()).forEach(i=>{const t=S.t[i],c=S.cb[i];if(!(t>0&&c>0))return;const r=g.t.findIndex(x=>t<=x+1e-9);if(r<0)return;const j=Math.max(0,Math.round(c)-g.cb0);if(j<n)(hits[r+','+j]=hits[r+','+j]||[]).push(i+1);});
-  const past={};CAR.slice(0,5).forEach(e=>{if(e.sexe!==S.sexe)return;const ne=e.mode==='half'?2:4;for(let i=0;i<ne;i++){const t=e.t[i],c=e.cb[i];if(!(t>0&&c>0))continue;const r=g.t.findIndex(x=>t<=x+1e-9);if(r<0)continue;const j=Math.max(0,Math.round(c)-g.cb0);if(j<n)past[r+','+j]=1;}});
+  const past={};CAR.slice(0,5).forEach(e=>{if(e.sexe!==S.sexe)return;const ne=nOf(e.mode);for(let i=0;i<ne;i++){const t=e.t[i],c=e.cb[i];if(!(t>0&&c>0))continue;const r=g.t.findIndex(x=>t<=x+1e-9);if(r<0)continue;const j=Math.max(0,Math.round(c)-g.cb0);if(j<n)past[r+','+j]=1;}});
   const V=pathVerdict();
   let h='<p class="small"><b>Barème '+(F?'filles':'garçons')+'</b> · bingo : +50 pts, soit 100 pts le sprint, quand un sprint est strictement sous '+(F?'19 s et 23 CB':'15 s et 20 CB')+'.</p>';
   h+='<div class="pathKey"><span class="pk"></span><span><b>Chemin de progression</b> · fréquence de référence : <b>40 cycles/min</b></span></div>';
@@ -1305,10 +1368,11 @@ function renderBarMine(){
 
 /* ---------- Mode Enseignant / Coach ---------- */
 const uid=()=>Math.random().toString(36).slice(2,8);
-const newObs=()=>({id:uid(),nom:'',go:1,sexe:'',opt:[1,1],t:[null,null,null,null],cb:[null,null,null,null]});
+const newObs=()=>({id:uid(),nom:'',mode:'full',go:1,sexe:'',opt:[1,1],t:[null,null,null,null],cb:[null,null,null,null]});
 let coach=ld('coach',[]);const coachRun={};let coachTimer=null;
 const coachSave=()=>sv('coach',coach),obs=id=>coach.find(o=>o.id===id);
-function coachTot(o){const s=[0,1,2,3].map(i=>scoreOf(o.sexe,o.t[i],o.cb[i])),done=s.filter(x=>x!==null).length,sum=s.reduce((a,x)=>a+(x||0),0),bonus=bonusSeries(o.opt,s);return{s,done,sum,bonus,total:sum+bonus};}
+const oMode=o=>o.mode||'full',oN=o=>nOf(oMode(o));
+function coachTot(o){const n=oN(o),s=[0,1,2,3].map(i=>i<n?scoreOf(o.sexe,o.t[i],o.cb[i]):null),done=s.filter(x=>x!==null).length,sum=s.reduce((a,x)=>a+(x||0),0),bonus=bonusSeries(o.opt,s);return{s,done,sum,bonus,total:sum+bonus};}
 function coachDisp(o,r){const el=(performance.now()-r.t0)/1000;
   if(r.ph==='run')return el.toFixed(2);
   if(r.ph==='rec'){const oo=o.opt[Math.floor(r.k/2)];return oo===3?Math.floor(el)+' s':mmss(OPT[oo].rec-el);}
@@ -1319,20 +1383,21 @@ function coachLbl(o,r){
   if(r.ph==='pause')return 'Pause (passage du partenaire)';
   const oo=o.opt[Math.floor(r.k/2)];return oo===3?'25 m nage libre, sans arrêt':((OPT[oo].rec-(performance.now()-r.t0)/1000)>0?'Récupération':'Temps de récup écoulé');}
 function coachChronoHTML(o){
-  const r=coachRun[o.id],id=o.id,full=o.t.every(x=>x>0);
-  const g2=o.go===2,btn=r?(r.ph==='run'?'Stop sprint '+(r.k+1):'Départ sprint '+(r.k+1)):(full&&!g2?'Refaire le chrono':'Départ sprint '+(g2?3:1));
-  const pills=r?'':'<div class="pillsOpt two mini"><label class="sx"><input type="radio" name="go_'+id+'" '+(!g2?'checked':'')+' onchange="coachGo(\''+id+'\',1)"><span><b>Départ série 1</b></span></label><label class="sx"><input type="radio" name="go_'+id+'" '+(g2?'checked':'')+' onchange="coachGo(\''+id+'\',2)"><span><b>Départ série 2</b></span></label></div>';
+  const r=coachRun[o.id],id=o.id,m=oMode(o),full=o.t.slice(0,oN(o)).every(x=>x>0);
+  const g2=m==='full'&&o.go===2,btn=r?(r.ph==='run'?'Stop sprint '+(r.k+1):'Départ sprint '+(r.k+1)):(full&&!g2?(m==='one'?'Nouveau sprint':'Refaire le chrono'):'Départ sprint '+(g2?3:1));
+  const pills=(r||m!=='full')?'':'<div class="pillsOpt two mini"><label class="sx"><input type="radio" name="go_'+id+'" '+(!g2?'checked':'')+' onchange="coachGo(\''+id+'\',1)"><span><b>Départ série 1</b></span></label><label class="sx"><input type="radio" name="go_'+id+'" '+(g2?'checked':'')+' onchange="coachGo(\''+id+'\',2)"><span><b>Départ série 2</b></span></label></div>';
   return pills+'<div class="cdispC" id="ct_'+id+'">'+(r?coachDisp(o,r):'0.00')+'</div><div class="clbl" id="cl_'+id+'">'+(r?coachLbl(o,r):(full?'✓ Temps enregistrés : il reste les CB':'Prêt'))+'</div>'+
   '<div class="btnrow cbtns"><button class="big chrono" onclick="coachMain(\''+id+'\')">'+btn+'</button>'+(r?'<button class="big recup" onclick="coachStop(\''+id+'\')">Arrêter</button>':'')+'</div>';}
+function coachMode(id,m){const o=obs(id);if(!o)return;if(coachRun[id]){toast('Arrête d\'abord le chrono');coachRender();return;}o.mode=m;if(m!=='full')o.go=1;coachSave();coachRender();}
 function coachGo(id,n){const o=obs(id);if(!o)return;o.go=n;coachSave();coachChronoUI(id);}
 function coachSeg(id){const r=coachRun[id];return !r?'':(r.ph==='run'?'vite':'recup');}
 function coachChronoUI(id){const o=obs(id),el=$('cc_'+id);if(!o||!el)return;el.innerHTML=coachChronoHTML(o);el.dataset.seg=coachSeg(id);}
 function coachDerived(o){
   if(!o.sexe)return '<div class="msgbox ko">Choisis garçon ou fille : le barème en dépend.</div>';
-  const T=coachTot(o),fq=[0,1,2,3].map(i=>(o.t[i]>0&&o.cb[i]>0)?(o.cb[i]*30/o.t[i]).toFixed(1):'—').join(' · ');
-  const pills=[[0,1],[2,3]].map(([a,b])=>{if(!(o.t[a]>0&&o.t[b]>0))return '';const dt=o.t[b]-o.t[a],dc=(o.cb[a]>0&&o.cb[b]>0)?o.cb[b]-o.cb[a]:null,ok=dt<=3&&(dc===null||dc<=3);
+  const n=oN(o),T=coachTot(o),fq=[0,1,2,3].slice(0,n).map(i=>(o.t[i]>0&&o.cb[i]>0)?(o.cb[i]*30/o.t[i]).toFixed(1):'—').join(' · ');
+  const pills=(n===1?[]:n===2?[[0,1]]:[[0,1],[2,3]]).map(([a,b])=>{if(!(o.t[a]>0&&o.t[b]>0))return '';const dt=o.t[b]-o.t[a],dc=(o.cb[a]>0&&o.cb[b]>0)?o.cb[b]-o.cb[a]:null,ok=dt<=3&&(dc===null||dc<=3);
     return '<span class="cpill '+(ok?'ok':'wa')+'">'+(ok?'✓ ':'⚠ ')+'S'+(b+1)+'−S'+(a+1)+' : '+(dt>0?'+':'')+dt.toFixed(2)+' s'+(dc!==null?' · '+(dc>0?'+':'')+dc+' CB':'')+'</span>';}).join('');
-  return '<div class="fq"><b>Fréquence (cy/min)</b> : '+fq+'</div><div class="fq"><b>Scores</b> : '+T.s.map(x=>x===null?'—':x).join(' · ')+' · bonus '+T.bonus+' = <b>'+T.total+' pts</b> <span class="small">(hors contrats)</span></div><div class="pills">'+pills+'</div>'+bingoHTML(o.sexe,o.t,o.cb,4);}
+  return '<div class="fq"><b>Fréquence (cy/min)</b> : '+fq+'</div><div class="fq"><b>Scores</b> : '+T.s.slice(0,n).map(x=>x===null?'—':x).join(' · ')+' · bonus '+T.bonus+' = <b>'+T.total+' pts</b> <span class="small">(hors contrats)</span></div><div class="pills">'+pills+'</div>'+bingoHTML(o.sexe,o.t,o.cb,n);}
 function coachRefresh(id){const o=obs(id),a=$('cd_'+id);if(o&&a)a.innerHTML=coachDerived(o);}
 function coachSyncInputs(o){for(let i=0;i<4;i++){const a=$('ci_'+o.id+'_t_'+i),b=$('ci_'+o.id+'_cb_'+i);if(a)a.value=o.t[i]??'';if(b)b.value=o.cb[i]??'';}}
 function coachIn(id,grp,i,v){const o=obs(id);if(!o)return;if(grp==='nom')o.nom=v;else o[grp][i]=num(v);coachSave();coachRefresh(id);if(grp==='t'&&!coachRun[id])coachChronoUI(id);}
@@ -1343,8 +1408,8 @@ function coachClear(){if(!coach.length||!confirm('Effacer toutes les observation
 function coachStop(id){delete coachRun[id];coachChronoUI(id);}
 function coachMain(id){
   const o=obs(id);if(!o)return;let r=coachRun[id];const now=performance.now();
-  if(!r){if(o.go===2){o.t[2]=null;o.t[3]=null;o.cb[2]=null;o.cb[3]=null;r=coachRun[id]={ph:'run',k:2,t0:now};}else{o.t=[null,null,null,null];o.cb=[null,null,null,null];r=coachRun[id]={ph:'run',k:0,t0:now};}coachSyncInputs(o);}
-  else if(r.ph==='run'){o.t[r.k]=+((now-r.t0)/1000).toFixed(2);if(r.k===3)delete coachRun[id];else{r.ph=r.k%2===0?'rec':'pause';r.k++;r.t0=now;r.v=0;}}
+  if(!r){if(oMode(o)==='full'&&o.go===2){o.t[2]=null;o.t[3]=null;o.cb[2]=null;o.cb[3]=null;r=coachRun[id]={ph:'run',k:2,t0:now};}else{o.t=[null,null,null,null];o.cb=[null,null,null,null];r=coachRun[id]={ph:'run',k:0,t0:now};}coachSyncInputs(o);}
+  else if(r.ph==='run'){o.t[r.k]=+((now-r.t0)/1000).toFixed(2);if(r.k===oN(o)-1)delete coachRun[id];else{r.ph=r.k%2===0?'rec':'pause';r.k++;r.t0=now;r.v=0;}}
   else{r.ph='run';r.t0=now;}
   try{navigator.vibrate&&navigator.vibrate(25);}catch(e){}
   coachSave();coachSyncInputs(o);coachRefresh(id);coachChronoUI(id);
@@ -1358,20 +1423,21 @@ function coachTick(){
 function coachRender(){
   const el=$('coachList');if(!coach.length){coach.push(newObs());coachSave();}
   const sel=(o,j)=>'<select onchange="coachSet(\''+o.id+'\',\'opt'+j+'\',this.value)" aria-label="Option série '+(j+1)+'">'+[1,2,3].map(n=>'<option value="'+n+'"'+(o.opt[j]===n?' selected':'')+'>Option '+n+'</option>').join('')+'</select>';
-  const row=(grp,lab,st,o)=>'<tr><th>'+lab+'</th>'+[0,1,2,3].map(i=>'<td><input type="number" inputmode="decimal" step="'+st+'" min="0" id="ci_'+o.id+'_'+grp+'_'+i+'" value="'+esc(o[grp][i]??'')+'" oninput="coachIn(\''+o.id+'\',\''+grp+'\','+i+',this.value)" aria-label="'+lab+' sprint '+(i+1)+'"></td>').join('')+'</tr>';
+  const row=(grp,lab,st,o)=>'<tr><th>'+lab+'</th>'+[0,1,2,3].slice(0,oN(o)).map(i=>'<td><input type="number" inputmode="decimal" step="'+st+'" min="0" id="ci_'+o.id+'_'+grp+'_'+i+'" value="'+esc(o[grp][i]??'')+'" oninput="coachIn(\''+o.id+'\',\''+grp+'\','+i+',this.value)" aria-label="'+lab+' sprint '+(i+1)+'"></td>').join('')+'</tr>';
   el.innerHTML=coach.map((o,i)=>'<div class="coachCard"><div class="top"><input type="text" maxlength="40" placeholder="Nom ou libellé (ex. Léa, Nage '+(i+1)+')" aria-label="Nom ou libellé" value="'+esc(o.nom||'')+'" oninput="coachIn(\''+o.id+'\',\'nom\',null,this.value)"><button class="btn-s warn" onclick="coachDel(\''+o.id+'\')" aria-label="Supprimer">✕</button></div>'+
     '<div class="pillsOpt two" style="margin-top:8px"><label class="sx"><input type="radio" name="cx_'+o.id+'" '+(o.sexe==='G'?'checked':'')+' onchange="coachSet(\''+o.id+'\',\'sexe\',\'G\')"><span><b>Garçon</b></span></label><label class="sx"><input type="radio" name="cx_'+o.id+'" '+(o.sexe==='F'?'checked':'')+' onchange="coachSet(\''+o.id+'\',\'sexe\',\'F\')"><span><b>Fille</b></span></label></div>'+
-    '<div class="row2"><span class="small">Série 1</span>'+sel(o,0)+'<span class="small">Série 2</span>'+sel(o,1)+'</div>'+
+    '<div class="pillsOpt" style="margin:8px 0 0">'+[['one','1 sprint','sans récupération'],['half','Demi-épreuve','1 série · 2 sprints'],['full','Épreuve complète','2 séries · 4 sprints']].map(x=>'<label class="sx"><input type="radio" name="cm_'+o.id+'" '+(oMode(o)===x[0]?'checked':'')+' onchange="coachMode(\''+o.id+'\',\''+x[0]+'\')"><span><b>'+x[1]+'</b><i>'+x[2]+'</i></span></label>').join('')+'</div>'+
+    (oMode(o)==='one'?'':'<div class="row2"><span class="small">Série 1</span>'+sel(o,0)+(oMode(o)==='full'?'<span class="small">Série 2</span>'+sel(o,1):'')+'</div>')+
     '<div class="cchrono" id="cc_'+o.id+'" data-seg="'+coachSeg(o.id)+'">'+coachChronoHTML(o)+'</div>'+
-    '<table><thead><tr><th></th><th>S1</th><th>S2</th><th>S3</th><th>S4</th></tr></thead><tbody>'+row('t','Temps (s)','0.01',o)+row('cb','CB','1',o)+'</tbody></table><div id="cd_'+o.id+'"></div></div>').join('');
+    '<table><thead><tr><th></th>'+['S1','S2','S3','S4'].slice(0,oN(o)).map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+row('t','Temps (s)','0.01',o)+row('cb','CB','1',o)+'</tbody></table><div id="cd_'+o.id+'"></div></div>').join('');
   coach.forEach(o=>coachRefresh(o.id));
 }
 function coachCsv(){
   const rows=coach.filter(o=>o.nom||o.t.some(x=>x>0)||o.cb.some(x=>x>0));
   if(!rows.length){toast('Aucune observation à exporter');return;}
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const h=['Nom','Sexe','Option série 1','Option série 2','T1','CB1','Score1','T2','CB2','Score2','T3','CB3','Score3','T4','CB4','Score4','Bonus','Total hors contrats'];
-  const lines=rows.map(o=>{const T=coachTot(o),a=[o.nom,o.sexe==='F'?'Fille':(o.sexe==='G'?'Garçon':''),o.opt[0],o.opt[1]];for(let i=0;i<4;i++)a.push(o.t[i],o.cb[i],T.s[i]);a.push(T.bonus,T.total);return a.map(q).join(';');});
+  const h=['Nom','Sexe','Épreuve','Option série 1','Option série 2','T1','CB1','Score1','T2','CB2','Score2','T3','CB3','Score3','T4','CB4','Score4','Bonus','Total hors contrats'];
+  const lines=rows.map(o=>{const T=coachTot(o),a=[o.nom,o.sexe==='F'?'Fille':(o.sexe==='G'?'Garçon':''),({one:'1 sprint',half:'Demi-épreuve',full:'Épreuve complète'})[oMode(o)],o.opt[0],o.opt[1]];for(let i=0;i<4;i++)a.push(o.t[i],o.cb[i],T.s[i]);a.push(T.bonus,T.total);return a.map(q).join(';');});
   const blob=new Blob(['\ufeff'+h.map(q).join(';')+'\n'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='observations-multisprint.csv';document.body.appendChild(a);a.click();a.remove();toast('Tableau exporté');
 }

@@ -682,6 +682,33 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
 .cjStart{background:#FFF8E6;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
 .cjV .et{color:#D6249F}
 .cjBox .plink{margin-top:6px}
+
+/* onglet Entraînement */
+.thBtns{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.thBtn{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--border);background:#fff;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.3;width:100%}
+.thBtn .thN{flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.thBtn.on{border-color:#0CC0DF;background:linear-gradient(135deg,#EAF8FC,#EEF9E8)}
+.thBtn small{display:block;font-weight:600;color:var(--muted);margin-top:2px}
+.exG{margin:14px 0 2px;font-weight:900;font-size:12.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--blue)}
+.exCard{border:1px solid var(--border);border-radius:14px;padding:12px;margin:8px 0;background:#fff}
+.exT{font-weight:800;font-size:15px;line-height:1.3}
+.exC{margin:6px 0 8px;padding-left:18px;font-size:13.5px;color:var(--ink);line-height:1.35}
+.exF{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.exF .small{margin:0}
+.stp{display:inline-flex;align-items:center;gap:6px;background:#EEF6FB;border-radius:999px;padding:3px}
+.stp button{width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--blue);font-size:18px;font-weight:900;cursor:pointer;padding:0}
+.stp button:disabled{opacity:.35;cursor:not-allowed}
+.stp b{min-width:24px;text-align:center}
+.pCtl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13.5px}
+.pCtl select,.pDateRow input{padding:6px 8px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13.5px}
+.pdone{display:inline-flex;gap:6px;align-items:center;margin-top:6px;font-size:13.5px;font-weight:700}
+.planRow .pbtn{display:grid;grid-template-columns:repeat(2,40px);gap:6px}
+.planRow .pbtn button{padding:7px 0;font-size:14px;border-radius:10px;font-weight:800}
+.planTot{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pDateRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.valRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed var(--border)}
+.valRow:first-child{border-top:0}
+.valRow .printbtn{width:auto;margin:0;padding:10px 14px}
 /* options de récup : une couleur par option */
 .serieBox .sel:nth-child(1){--oc:#2E9E5B;--ot:#E3F5EA}
 .serieBox .sel:nth-child(2){--oc:#E07B10;--ot:#FDEBD5}
@@ -865,7 +892,46 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
   <div id="recordBox"></div>
   <div class="card"><h2>Historique de mes performances</h2>
     <div id="carList"></div>
-    <button class="printbtn" onclick="openCarnet()" style="width:100%">Exporter mon carnet d'entraînement</button>
+  </div>
+  <div class="card"><h2>Mes entraînements<small>Chaque plan enregistré, avec ce que j'ai fait.</small></h2>
+    <div id="planHist"></div>
+    <button class="plink" onclick="showTab(6)">Préparer un plan d'entraînement →</button>
+  </div>
+  <button class="printbtn" onclick="openCarnet()" style="width:100%">Exporter mon carnet d'entraînement</button>
+</div>
+
+<!-- TAB 6 : Entraînement -->
+<div id="tab6" class="hidden">
+  <h1 class="t1">Entraînement</h1>
+  <div class="card">
+    <h2>Ma démarche</h2>
+    <ol class="ctrSteps">
+      <li><b>Je m'échauffe</b> : 50 m minimum</li>
+      <li><b>Je m'entraîne</b> : je choisis mes exercices</li>
+      <li><b>Je valide</b> : sprint, demi-épreuve ou épreuve</li>
+    </ol>
+    <p class="small" style="margin:12px 0 4px"><b>Amplitude</b> : distance que je parcours à chaque cycle de bras. En crawl, je peux l'estimer en comptant mes coups de bras sur une distance donnée.</p>
+    <p class="small" style="margin:4px 0"><b>Fréquence</b> : nombre de cycles de bras que je réalise par unité de temps. Elle traduit la vitesse d'exécution de mes mouvements.</p>
+    <p class="small" style="margin:4px 0"><b>Efficacité</b> : ma capacité à produire une vitesse donnée avec un compromis adapté entre amplitude et fréquence, sans dégrader excessivement ma technique.</p>
+    <p class="small" style="margin:8px 0 0">Mon enjeu n'est pas de nager avec le moins de coups de bras possible, ni avec la fréquence la plus élevée possible, mais de <b>trouver le compromis amplitude-fréquence qui me permet de produire la vitesse recherchée tout en conservant une nage efficiente</b>.</p>
+  </div>
+  <div class="card"><h2>Mon point de départ</h2><div id="enDiag"></div></div>
+  <div class="card">
+    <h2><span class="stepN">1</span>Échauffement<small>Obligatoire : 50 m minimum (2 longueurs).</small></h2>
+    <div id="enWarm"></div>
+  </div>
+  <div class="card">
+    <h2><span class="stepN">2</span>Corps de séance<small>Je choisis un thème, puis j'ajoute des exercices à mon plan. Je peux ajouter le même exercice plusieurs fois, à différents moments de l'entraînement.</small></h2>
+    <div id="enTheme"></div>
+    <div id="enEx"></div>
+  </div>
+  <div class="card">
+    <h2><span class="stepN">3</span>Validation<small>Pour vérifier ce que j'ai travaillé, je nage une épreuve de validation.</small></h2>
+    <div id="enVal"></div>
+  </div>
+  <div class="card planCard">
+    <h2>Mon plan d'entraînement</h2>
+    <div id="enPlan"></div>
   </div>
 </div>
 
@@ -888,6 +954,7 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
 <nav>
   <button id="tabBtn1" class="active" onclick="showTab(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 14V10M9.5 3h5M12 3v4"/></svg><span>Performance</span></button>
   <button id="tabBtn2" onclick="showTab(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Contrats</span></button>
+  <button id="tabBtn6" onclick="showTab(6)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M19 12h2M5 9v6M19 9v6M8 7v10M16 7v10M8 12h8"/></svg><span>Entraînement</span></button>
   <button id="tabBtn3" onclick="showTab(3)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span>Bilan</span></button>
   <button id="tabBtn4" onclick="showTab(4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 9h5M9 13h5"/></svg><span>Carnet</span></button>
 </nav>
@@ -959,8 +1026,8 @@ function tilesHTML(){return tilesFrom(S.t,S.cb,[0,1,2,3].map(sc),nS());}
 function showTab(n){
   closeSheet();$('toast').classList.remove('show');
   $('scroll').scrollTop=0;
-  [1,2,3,4,5].forEach(i=>{$('tab'+i).classList.toggle('hidden',n!==i);const b=$('tabBtn'+i);if(b)b.classList.toggle('active',n===i);});
-  if(n===2)renderContrats(); if(n===1)renderBarMine(); if(n===3)renderBilan(); if(n===4){renderProfil();renderCarnet();offlineStatus();} if(n===5)coachRender();
+  [1,2,3,4,5,6].forEach(i=>{$('tab'+i).classList.toggle('hidden',n!==i);const b=$('tabBtn'+i);if(b)b.classList.toggle('active',n===i);});
+  if(n===2)renderContrats(); if(n===1)renderBarMine(); if(n===3)renderBilan(); if(n===4){renderProfil();renderCarnet();offlineStatus();} if(n===5)coachRender(); if(n===6)renderEntrainement();
 }
 
 /* ---------- Score ---------- */
@@ -1115,10 +1182,10 @@ function calcRef(pool){
   L.sort((a,b)=>b.p-a.p||a.t-b.t);const B=L.slice(0,4);
   const tm=B.reduce((a,x)=>a+x.t,0)/B.length,cm=B.reduce((a,x)=>a+x.cb,0)/B.length;
   const r=g.t.findIndex(x=>tm<=x+1e-9);if(r<0)return null;
-  const up=Math.max(0,r-1),left=Math.round(cm)-g.cb0<r+PATH_L;
+  const up=Math.max(0,r-1),jm=Math.round(cm)-g.cb0,left=jm<r+PATH_L,side=left?'L':(jm>r+PATH_R?'R':'P');
   let cbMax=Math.ceil(cm-1e-9)-1;if(left)cbMax=Math.max(cbMax,g.cb0+up+PATH_L);
   const j=Math.max(0,cbMax-g.cb0),row=g.rows[up];
-  return{left:left,n:B.length,tm:+tm.toFixed(2),cm:+cm.toFixed(1),tMax:g.t[up],cbMax:cbMax,pts:j<row.length?row[j]:0,inPath:(j>=up+PATH_L&&j<=up+PATH_R),d:j<up+PATH_L?up+PATH_L-j:(j>up+PATH_R?j-up-PATH_R:0)};
+  return{side:side,left:left,n:B.length,tm:+tm.toFixed(2),cm:+cm.toFixed(1),tMax:g.t[up],cbMax:cbMax,pts:j<row.length?row[j]:0,inPath:(j>=up+PATH_L&&j<=up+PATH_R),d:j<up+PATH_L?up+PATH_L-j:(j>up+PATH_R?j-up-PATH_R:0)};
 }
 const meets=(ref,x)=>!!ref&&x.t>0&&x.cb>0&&x.t<ref.tMax-1e-9&&x.cb<=ref.cbMax;
 function archiveS(sid){
@@ -1192,6 +1259,170 @@ function renderContrats(){
   $('cPts').innerHTML='<b>'+nbOk()+'</b> contrat(s) validé(s) = <b>'+ptsContrats()+' pts</b>';
 }
 
+/* ---------- Entraînement (plan d'entraînement, d'après PE_Secondes) ---------- */
+const TH=[
+ {n:1,t:"Je veux créer et conserver de la vitesse à partir du plot ou du mur"},
+ {n:2,t:"Je veux nager vite en étant plus efficace",o:"Objectif : trouver le meilleur compromis entre amplitude et fréquence"},
+ {n:3,t:"Je veux que ma respiration ne perturbe pas ma nage"},
+ {n:4,t:"Je veux construire un schéma respiratoire pour enchaîner les 3 segments de manière efficiente"}];
+const EX=[
+ {id:"1a",th:1,g:"",L:1,t:"Poussée → coulée : aller le plus loin possible avant de reprendre la nage.",c:["Position hydrodynamique : corps gainé, bras tendus, mains superposées, tête placée entre les bras, regard vers le fond.","Poussée explosive des jambes. Déclencher les ondulations ou battements dès que la vitesse diminue."]},
+ {id:"1b",th:1,g:"",L:1,t:"Poussée → coulée → reprise de nage sur 2 coups de bras (2 CB) : observer la distance après les 2 CB.",c:["Conserver une coulée efficace.","Engager progressivement la reprise de nage pour éviter une rupture de vitesse. Comparer les distances obtenues."]},
+ {id:"1c",th:1,g:"",L:1,t:"Poussée → coulée → reprise de nage → 25 m vite.",c:["Conserver la vitesse acquise au départ.","Première inspiration si possible au 2e CB, afin de préserver l'alignement et la continuité de la nage."]},
+ {id:"2a",th:2,g:"Augmenter la distance nagée par cycle (diminuer le nombre de CB) pour produire davantage de vitesse",L:1,t:"Rattrapé avec ou sans planche.",c:["Une main rattrape l'autre.","Tête fixe, regarder le fond de la piscine en soufflant.","Entrée par le pouce, loin devant. Profond, coude haut. Loin derrière, pousser l'eau jusqu'aux pieds."]},
+ {id:"2b",th:2,g:"Augmenter la distance nagée par cycle (diminuer le nombre de CB) pour produire davantage de vitesse",L:2,t:"Poings fermés / mains ouvertes : comparer le nombre de CB sur 25 m.",c:["Le nombre de CB doit être inférieur avec les mains ouvertes.","Ressentir l'appui de la main et de l'avant-bras sur l'eau.","Maintenir une continuité de propulsion."]},
+ {id:"2c",th:2,g:"Augmenter la distance nagée par cycle (diminuer le nombre de CB) pour produire davantage de vitesse",L:1,t:"Crawl avec pull-buoy : travail du roulis des épaules.",c:["Tête fixe, gainage.","Avancer l'épaule vers l'avant pour aller chercher loin devant.","Favoriser le roulis du corps et libérer le retour aérien du bras, coude haut."]},
+ {id:"2d",th:2,g:"Augmenter la distance nagée par cycle (diminuer le nombre de CB) pour produire davantage de vitesse",L:1,t:"25 m : faire le moins de CB possible en conservant ou améliorant un temps de référence.",c:["Rechercher une nage plus ample sans dégrader la vitesse.","Comparer le nombre de CB et le temps réalisé.","Si le nombre de CB diminue mais que le temps augmente fortement, l'amplitude devient probablement excessive."]},
+ {id:"2e",th:2,g:"Augmenter la fréquence pour produire davantage de vitesse",L:1,t:"25 m avec augmentation progressive de la fréquence.",c:["Augmenter progressivement le rythme des bras tout en conservant la distance par cycle, l'alignement et la continuité de propulsion.","« Appuyer sur les pédales »."]},
+ {id:"2f",th:2,g:"Augmenter la fréquence pour produire davantage de vitesse",L:2,t:"25 m lent puis 25 m vite : comparaison amplitude / fréquence.",c:["Sur le lent : tendre vers une coordination bras/bras en rattrapé pour diminuer la fréquence et accentuer le temps de glisse.","Sur le vite : tendre vers une coordination en opposition ou en superposition pour augmenter la fréquence."]},
+ {id:"2g",th:2,g:"Gagner en efficacité sur l'épreuve",L:2,t:"50 m : 25 m vite / 25 m lent.",c:["Sur le lent, tendre vers une coordination bras/bras en rattrapé pour diminuer la fréquence et accentuer la phase de glisse.","Sur le vite, tendre vers une coordination bras/bras en opposition ou superposition pour augmenter la fréquence."]},
+ {id:"2h",th:2,g:"Gagner en efficacité sur l'épreuve",L:3,t:"75 m : 25 m vite / 25 m lent / 25 m vite.",c:["Sur le lent, tendre vers une coordination bras/bras en rattrapé pour diminuer la fréquence et accentuer la phase de glisse.","Sur le vite, tendre vers une coordination bras/bras en opposition ou superposition pour augmenter la fréquence."]},
+ {id:"2i",th:2,g:"Gagner en efficacité sur l'épreuve",L:4,t:"100 m : 25 m vite / 25 m lent / 25 m vite / 25 m lent.",c:["Sur le lent, tendre vers une coordination bras/bras en rattrapé pour diminuer la fréquence et accentuer la phase de glisse.","Sur le vite, tendre vers une coordination bras/bras en opposition ou superposition pour augmenter la fréquence."]},
+ {id:"3a",th:3,g:"",L:1,t:"Crawl rattrapé avec ou sans planche.",c:["Expiration complète et progressive dans l'eau, notamment en fin de trajet moteur (pouce qui touche la cuisse).","Inspiration pouce-cuisse, rapide par la bouche."]},
+ {id:"3b",th:3,g:"",L:1,t:"Crawl avec respiration latérale : 2 temps, 3 temps ou alternée.",c:["Tourner la tête avec le roulis des épaules, sans la soulever.","Garder une oreille dans l'eau, un œil sous l'eau et regarder sur le côté."]},
+ {id:"3c",th:3,g:"",L:1,t:"25 m avec respiration imposée (2, 3 ou 4 temps selon le niveau).",c:["Expirer continuellement sous l'eau pour éviter de bloquer la ventilation.","Maintenir l'alignement du corps et l'équilibre de la nage."]},
+ {id:"3d",th:3,g:"",L:2,t:"25 m avec respiration imposée puis 25 m sans contrainte de respiration.",c:["Identifier le schéma ventilatoire qui permet de maintenir une nage fluide sans rupture d'appui ni déséquilibre."]},
+ {id:"4a",th:4,g:"",L:2,t:"Structure ventilatoire imposée sur le lent et sur le vite.",c:["Sur le lent : inspiration tous les 2 temps pour installer une ventilation régulière et relâchée.","Sur le vite : limiter les inspirations pour conserver la continuité de propulsion, sans aller jusqu'à une apnée contraignante."]},
+ {id:"4b",th:4,g:"",L:2,t:"50 m : 25 m lent / 25 m vite.",c:["Adapter le schéma ventilatoire à la vitesse.","Sur le lent, privilégier la régularité ventilatoire.","Sur le vite, inspirer en fonction du besoin tout en préservant l'efficacité motrice."]},
+ {id:"4c",th:4,g:"",L:3,t:"75 m : 25 m vite / 25 m lent / 25 m vite.",c:["Anticiper le passage d'une vitesse à l'autre.","Reprendre rapidement un schéma ventilatoire maîtrisé sur le segment lent pour récupérer et préparer le dernier segment vite."]},
+ {id:"4d",th:4,g:"",L:4,t:"100 m : 25 m vite / 25 m lent / 25 m vite / 25 m lent.",c:["Construire une stratégie ventilatoire permettant de soutenir les segments rapides et de récupérer sur les segments lents.","Le schéma ventilatoire doit servir la vitesse et la continuité de nage."]}];
+const VAL={one:{t:"Sprint",d:25,s:"1 sprint de 25 m, sans option de récupération"},half:{t:"Demi-épreuve",d:75,s:"1 série : 2 sprints de 25 m"},full:{t:"Épreuve complète",d:150,s:"2 séries : 4 sprints de 25 m"}};
+const RECS=[10,15,20,30,45,60,90,120];
+let PL=ld('planCur',null)||{d:todayISO(),th:1,warm:{L:2,note:'',done:false},items:[]};
+if(!PL.warm)PL.warm={L:2,note:'',done:false};if(!PL.items)PL.items=[];if(!PL.th)PL.th=1;if(!PL.d)PL.d=todayISO();
+let PLH=ld('plans',[]);
+const svPL=()=>sv('planCur',PL),svPLH=()=>sv('plans',PLH);
+const exById=id=>EX.find(x=>x.id===id);
+function exOf(it){const e=exById(it.id)||{};return{t:it.t||e.t||'Exercice',c:it.c||e.c||[]};}
+const itDist=it=>it.k==='val'?VAL[it.m].d:it.L*25;
+const planTotal=p=>p.warm.L*25+p.items.reduce((a,it)=>a+itDist(it),0);
+const planNb=p=>1+p.items.length;
+const planFait=p=>(p.warm.done?1:0)+p.items.filter(x=>x.done).length;
+const planCount=id=>PL.items.filter(x=>x.k==='ex'&&x.id===id).length;
+const stp=(fm,fp,L,min)=>'<span class="stp"><button onclick="'+fm+'" aria-label="Une longueur de moins"'+(L<=min?' disabled':'')+'>−</button><b>'+L+'</b><button onclick="'+fp+'" aria-label="Une longueur de plus"'+(L>=12?' disabled':'')+'>+</button></span>';
+const recSel=(i,it)=>'<select onchange="planRec('+i+',this.value)" aria-label="Récupération en secondes">'+RECS.map(v=>'<option value="'+v+'"'+((it.r||30)===v?' selected':'')+'>'+v+' s</option>').join('')+'</select>';
+const optSel=(i,j,it)=>'<select onchange="planOpt('+i+','+j+',this.value)" aria-label="Option de récupération">'+[1,2,3].map(n=>'<option value="'+n+'"'+(it.o[j]===n?' selected':'')+'>Option '+n+' · '+OPT[n].txt+'</option>').join('')+'</select>';
+
+function planPool(){const pool=H.slice();for(let i=0;i<nS();i++)if(S.t[i]>0&&S.cb[i]>0)pool.push({t:S.t[i],cb:S.cb[i]});return pool;}
+function enDiag(){
+  const el=$('enDiag');if(!el)return;
+  if(!S.sexe){el.innerHTML='<p class="small" style="margin:0">Choisis ton genre dans ton profil : le barème en dépend.</p>';return;}
+  const r=calcRef(planPool());
+  if(!r){el.innerHTML='<p class="small" style="margin:0">Nage quelques sprints dans Performance : ton point de départ te guidera vers les bons exercices.</p>';return;}
+  let titre,txt,th;
+  if(r.side==='L'){titre='Augmente ta fréquence';txt='Tu nages plutôt à gauche du chemin de progression : garde ton nombre de CB et gagne du temps. Travaille « Augmenter la fréquence » dans le thème 2.';th=2;}
+  else if(r.side==='R'){titre='Diminue tes CB';txt='Tu nages plutôt à droite du chemin de progression : garde ta fréquence et diminue tes CB. Travaille « Augmenter la distance nagée par cycle » dans le thème 2.';th=2;}
+  else{titre='Monte le long de la flèche';txt='Tu es dans le chemin de progression. Les thèmes 1 et 4 t\'aident à gagner de la vitesse et à l\'enchaîner.';th=1;}
+  el.innerHTML='<div class="defiCard '+r.side+'"><div class="objT">'+titre+'</div>'+txt+'</div><button class="printbtn sec" style="width:100%" onclick="planTheme('+th+')">Voir le thème '+th+'</button>';
+}
+function enWarm(){
+  const el=$('enWarm');if(!el)return;const L=PL.warm.L;
+  el.innerHTML='<div class="pCtl" style="margin-top:0">'+stp('warmStep(-1)','warmStep(1)',L,2)+' longueur'+(L>1?'s':'')+' = <b>'+L*25+' m</b></div>'
+   +'<input type="text" maxlength="160" id="wNote" placeholder="Mon échauffement (facultatif)" aria-label="Description de mon échauffement" value="'+esc(PL.warm.note||'')+'" oninput="warmNote(this.value)" style="margin-top:8px">';
+}
+function enTheme(){
+  const a=$('enTheme'),b=$('enEx');if(!a||!b)return;
+  a.innerHTML='<div class="thBtns">'+TH.map(t=>'<button class="thBtn'+(PL.th===t.n?' on':'')+'" onclick="planTheme('+t.n+')" aria-pressed="'+(PL.th===t.n)+'"><span class="thN">'+t.n+'</span><span>'+esc(t.t)+(t.o?'<small>'+esc(t.o)+'</small>':'')+'</span></button>').join('')+'</div>';
+  let g=null,h='';
+  EX.filter(e=>e.th===PL.th).forEach(e=>{
+    if(e.g&&e.g!==g){h+='<div class="exG">'+esc(e.g)+'</div>';}g=e.g;
+    const n=planCount(e.id);
+    h+='<div class="exCard"><div class="exT">'+esc(e.t)+'</div><ul class="exC">'+e.c.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="exF"><span class="small">'+(n?'Dans mon plan : <b>'+n+' fois</b>':'Pas encore dans mon plan')+'</span><button class="printbtn sec" style="width:auto;margin:0;padding:10px 14px" onclick="planAdd(\''+e.id+'\')">+ Ajouter à mon plan</button></div></div>';
+  });
+  b.innerHTML=h;
+}
+function enVal(){
+  const el=$('enVal');if(!el)return;
+  el.innerHTML=['one','half','full'].map(m=>'<div class="valRow"><div><b>'+VAL[m].t+'</b><div class="small" style="margin:2px 0 0">'+VAL[m].s+'</div></div><button class="printbtn sec" onclick="planAddVal(\''+m+'\')">+ Ajouter</button></div>').join('');
+}
+function enPlan(){
+  const el=$('enPlan');if(!el)return;
+  let h='<div class="pDateRow"><label class="small" for="pDate" style="font-weight:800;margin:0">Date de la séance</label><input type="date" id="pDate" value="'+esc(PL.d)+'" onchange="planDate(this.value)"></div>';
+  h+='<div class="planTot"><span class="cjP ok">'+planTotal(PL)+' m au total</span><span class="cjP">'+planFait(PL)+' / '+planNb(PL)+' faits</span></div>';
+  h+='<div class="planRow"><div class="pn">1</div><div class="pb"><b>Échauffement</b> <span class="small">(obligatoire)</span>'+(PL.warm.note?'<div class="small" style="margin:2px 0 0">'+esc(PL.warm.note)+'</div>':'')+'<div class="pCtl">'+PL.warm.L+' longueurs · <b>'+PL.warm.L*25+' m</b></div><label class="pdone"><input type="checkbox" '+(PL.warm.done?'checked':'')+' onchange="warmDone()"> fait</label></div></div>';
+  const last=PL.items.length-1;
+  h+=PL.items.map((it,i)=>{
+    const n=i+2,done='<label class="pdone"><input type="checkbox" '+(it.done?'checked':'')+' onchange="planDone('+i+')"> fait</label>';
+    const btn='<div class="pbtn"><button onclick="planMove('+i+',-1)" aria-label="Monter"'+(i===0?' disabled':'')+'>↑</button><button onclick="planMove('+i+',1)" aria-label="Descendre"'+(i===last?' disabled':'')+'>↓</button><button onclick="planDup('+i+')" aria-label="Dupliquer : refaire cet élément à un autre moment" title="Refaire à un autre moment">×2</button><button onclick="planDel('+i+')" aria-label="Supprimer">✕</button></div>';
+    if(it.k==='val'){
+      return '<div class="planRow"><div class="pn">'+n+'</div><div class="pb"><b>'+VAL[it.m].t+'</b> <span class="small">'+VAL[it.m].d+' m</span>'
+        +(it.m==='one'?'<div class="small" style="margin:2px 0 0">Sans option de récupération</div>':'<div class="pCtl">'+(it.m==='full'?'Série 1 '+optSel(i,0,it)+' Série 2 '+optSel(i,1,it):optSel(i,0,it))+'</div>')
+        +'<div class="pCtl"><button class="btn-s" onclick="planGo('+i+')">Je le nage →</button></div>'+done+'</div>'+btn+'</div>';
+    }
+    const e=exOf(it);
+    return '<div class="planRow"><div class="pn">'+n+'</div><div class="pb"><b>'+esc(e.t)+'</b><div class="pCtl">'+stp('planStep('+i+',-1)','planStep('+i+',1)',it.L,1)+' longueur'+(it.L>1?'s':'')+' = <b>'+it.L*25+' m</b></div><div class="pCtl">Récup '+recSel(i,it)+'</div>'+done+'</div>'+btn+'</div>';
+  }).join('');
+  if(!PL.items.length)h+='<p class="small" style="margin-top:10px">Ajoute des exercices du corps de séance, puis une épreuve de validation.</p>';
+  else h+='<p class="small" style="margin-top:10px">↑ ↓ : changer l\'ordre · ×2 : refaire un exercice à un autre moment · ✕ : supprimer.</p>';
+  h+='<div class="btnbar"><button class="printbtn" onclick="planSave()">Enregistrer dans mon carnet</button><button class="printbtn sec" onclick="planPDF(-1)">Envoyer en PDF</button></div><button class="plink" onclick="planNew()">Nouveau plan</button>';
+  el.innerHTML=h;
+}
+function renderEntrainement(){enDiag();enWarm();enTheme();enVal();enPlan();}
+
+function planAdd(id){const e=exById(id);if(!e)return;PL.items.push({k:'ex',id:id,L:e.L,r:30,done:false});svPL();renderEntrainement();toast('Ajouté à ton plan (n° '+(PL.items.length+1)+')');}
+function planAddVal(m){PL.items.push({k:'val',m:m,o:[1,1],done:false});svPL();renderEntrainement();toast(VAL[m].t+' ajouté à ton plan');}
+function planStep(i,d){const it=PL.items[i];if(!it||it.k!=='ex')return;it.L=Math.max(1,Math.min(12,it.L+d));svPL();renderEntrainement();}
+function warmStep(d){PL.warm.L=Math.max(2,Math.min(12,PL.warm.L+d));svPL();renderEntrainement();}
+function warmNote(v){PL.warm.note=String(v).slice(0,160);svPL();}
+function warmDone(){PL.warm.done=!PL.warm.done;svPL();renderEntrainement();}
+function planRec(i,v){const it=PL.items[i];if(it){it.r=+v;svPL();}}
+function planOpt(i,j,v){const it=PL.items[i];if(!it)return;it.o[j]=+v;if(it.m==='half')it.o[1]=+v;svPL();}
+function planDone(i){const it=PL.items[i];if(it){it.done=!it.done;svPL();renderEntrainement();}}
+function planDup(i){const it=PL.items[i];if(!it)return;const c=JSON.parse(JSON.stringify(it));c.done=false;PL.items.splice(i+1,0,c);svPL();renderEntrainement();toast('Dupliqué : déplace-le au bon moment avec ↑ ↓');}
+function planMove(i,d){const j=i+d;if(j<0||j>=PL.items.length)return;[PL.items[i],PL.items[j]]=[PL.items[j],PL.items[i]];svPL();renderEntrainement();}
+function planDel(i){PL.items.splice(i,1);svPL();renderEntrainement();}
+function planDate(v){PL.d=v||todayISO();svPL();}
+function planTheme(n){PL.th=n;svPL();renderEntrainement();}
+function planGo(i){const it=PL.items[i];if(!it||it.k!=='val')return;setMode(it.m);if(it.m!=='one'){S.opt=[it.o[0],it.o[1]];savePerf();renderPerf(true);}showTab(1);}
+function planNew(){
+  if(PL.items.length&&!confirm('Commencer un nouveau plan ? Le plan en cours sera remplacé (pense à l\'enregistrer).'))return;
+  PL={d:todayISO(),th:PL.th||1,warm:{L:2,note:'',done:false},items:[]};svPL();renderEntrainement();
+}
+function planSnap(){
+  const items=PL.items.map(it=>{const c=JSON.parse(JSON.stringify(it));if(c.k==='ex'){const e=exOf(it);c.t=e.t;c.c=e.c;}return c;});
+  return{id:PL.sid||Date.now(),d:PL.d,nom:nomProfil(),warm:JSON.parse(JSON.stringify(PL.warm)),items:items};
+}
+function planSave(){
+  if(!nomProfil()||!P.sexe){openProfil();return;}
+  if(PL.warm.L<2){toast('L\'échauffement fait 50 m minimum');return;}
+  if(!PL.items.length){toast('Ajoute au moins un exercice à ton plan');return;}
+  const snap=planSnap(),i=PLH.findIndex(x=>x.id===snap.id);
+  if(i>=0)PLH[i]=snap;else PLH.unshift(snap);
+  PL.sid=snap.id;svPL();svPLH();toast('Plan enregistré dans le carnet');
+}
+function planOpen(i){
+  const p=PLH[i];if(!p)return;
+  if(PL.items.length&&!confirm('Ouvrir ce plan ? Le plan en cours sera remplacé.'))return;
+  const th=PL.th;PL=JSON.parse(JSON.stringify(p));PL.sid=p.id;PL.th=th;svPL();showTab(6);
+}
+function planDelH(i){if(!confirm('Supprimer ce plan du carnet ?'))return;if(PLH[i]&&PL.sid===PLH[i].id)delete PL.sid;PLH.splice(i,1);svPLH();svPL();renderCarnet();}
+function planHTML(p){
+  const rows=['<tr><td>1</td><td style="text-align:left"><b>Échauffement</b> (obligatoire)'+(p.warm.note?'<br><span class="small">'+esc(p.warm.note)+'</span>':'')+'</td><td>'+p.warm.L+'</td><td>'+p.warm.L*25+' m</td><td>—</td><td>'+(p.warm.done?'✓':'')+'</td></tr>'];
+  p.items.forEach((it,i)=>{
+    if(it.k==='val'){
+      const op=it.m==='one'?'sans option de récupération':(it.m==='full'?optTxt([it.o[0],it.o[1]]):optTxt(it.o[0]));
+      rows.push('<tr><td>'+(i+2)+'</td><td style="text-align:left"><b>'+VAL[it.m].t+'</b><br><span class="small">'+VAL[it.m].s+' · '+op+'</span></td><td>—</td><td>'+VAL[it.m].d+' m</td><td>—</td><td>'+(it.done?'✓':'')+'</td></tr>');
+    }else{
+      const e=exOf(it);
+      rows.push('<tr><td>'+(i+2)+'</td><td style="text-align:left"><b>'+esc(e.t)+'</b><ul class="small" style="margin:4px 0 0;padding-left:16px">'+e.c.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></td><td>'+it.L+'</td><td>'+it.L*25+' m</td><td>'+(it.r||30)+' s</td><td>'+(it.done?'✓':'')+'</td></tr>');
+    }
+  });
+  return '<p><b>Séance du '+fdate(p.d)+'</b> · '+planTotal(p)+' m · '+planFait(p)+' / '+planNb(p)+' faits</p><table><tr><th>N°</th><th>Exercice et consignes</th><th>Longueurs</th><th>Distance</th><th>Récup</th><th>Fait</th></tr>'+rows.join('')+'</table>';
+}
+function planPDF(i){
+  if(!nomProfil()||!P.sexe){openProfil();return;}
+  if(i<0&&!PL.items.length){toast('Ton plan est vide');return;}
+  const p=i<0?planSnap():PLH[i];if(!p)return;
+  const content='<h2>Mon plan d\'entraînement · Natation Multisprint</h2><p><strong>'+esc(nomProfil())+'</strong>'+(P.classe?' · '+esc(P.classe):'')+'</p>'+planHTML(p)+'<p class="sheetFoot">© Muriel Barreau, CEDREPS, 2026 — Licence CC BY-NC 4.0 : creativecommons.org/licenses/by-nc/4.0/deed.fr</p>';
+  lastCarnet=content;
+  $('sheet1').innerHTML=content+'<div class="no-print"><div class="btnbar"><button class="printbtn" onclick="window.print()">Enregistrer en PDF</button><button class="printbtn sec" onclick="partagerCarnet()">Envoyer le fichier</button></div><button class="plink" onclick="closeSheet()" style="margin-top:8px">Fermer</button><p class="small">PDF : dans la fenêtre qui s\'ouvre, choisis « Enregistrer au format PDF » (sur téléphone : « Imprimer » puis « Enregistrer en PDF »). Envoyer le fichier : mail, messagerie, ENT… le destinataire ouvre le plan dans son navigateur.</p></div>';
+  $('sheet1').classList.add('show');document.documentElement.classList.add('has-sheet');$('scroll').scrollTop=0;
+}
+function renderPlanHist(){
+  const el=$('planHist');if(!el)return;
+  el.innerHTML=PLH.length?PLH.map((p,i)=>'<div class="cLine"><div class="cTop"><b>'+fdate(p.d)+'</b><span class="small">'+planTotal(p)+' m · '+planFait(p)+' / '+planNb(p)+' faits</span></div><div class="cAct" style="margin-left:0"><button class="btn-s" onclick="planOpen('+i+')">Rouvrir</button> <button class="btn-s" onclick="planPDF('+i+')">PDF</button> <button class="btn-s warn" onclick="planDelH('+i+')" aria-label="Supprimer">✕</button></div></div>').join(''):'<p class="small">Aucun plan enregistré : prépare ton plan dans l\'onglet Entraînement.</p>';
+}
+
 /* ---------- Bilan ---------- */
 function renderBilan(){
   const T=totals();
@@ -1235,7 +1466,7 @@ function openCarnet(){
   let evo='';if(CAR.length>=2){const a=CAR[CAR.length-1],b=CAR[0],d=b.total-a.total;evo='<p>Évolution entre ma première et ma dernière performance : <b>'+(d>0?'+':'')+d+' pts</b> ('+a.total+' → '+b.total+').</p>';}
   const T=totals();
   const content='<h2>Mon carnet d\'entraînement · Natation Multisprint</h2><p><strong>'+esc(nomProfil())+'</strong>'+(P.classe?' · '+esc(P.classe):'')+' · '+new Date().toLocaleDateString('fr-FR')+'</p>'+
-   '<h3 class="secP">Mes performances</h3>'+perf+'<h3 class="secP">Mon plan d\'entraînement : mes contrats</h3>'+ctr+ctrL+
+   '<h3 class="secP">Mes performances</h3>'+perf+'<h3 class="secP">Mes entraînements</h3>'+(PLH.length?PLH.map(planHTML).join(''):'<p>Aucun plan enregistré.</p>')+'<h3 class="secP">Mes contrats</h3>'+ctr+ctrL+
    '<h3 class="secP">Mon bilan</h3>'+(T.done?heroHTML(T)+tilesHTML():'')+evo+$('bilanTxt').innerHTML+
    '<p class="sheetFoot">© Muriel Barreau, CEDREPS, 2026 — Licence CC BY-NC 4.0 : creativecommons.org/licenses/by-nc/4.0/deed.fr</p>';
   lastCarnet=content;
@@ -1293,6 +1524,7 @@ function recordCard(){
 }
 function renderCarnet(){
   $('recordBox').innerHTML=recordCard()+badgesHTML(false);
+  renderPlanHist();
   $('carList').innerHTML=(CAR.length?CAR.map((e,i)=>perfCard(e,i)).join(''):'<p class="small">Aucune performance enregistrée.</p>');
 }
 function delCar(i){if(!confirm('Supprimer cette performance ?'))return;CAR.splice(i,1);sv('carnet',CAR);renderCarnet();}

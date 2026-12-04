@@ -897,8 +897,7 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
     <div id="seList"></div>
     <button class="plink" onclick="showTab(6)">Préparer un plan d'entraînement →</button>
   </div>
-  <button class="printbtn" onclick="sendCarnet()" style="width:100%">Envoyer le carnet d'entraînement (PDF)</button>
-  <button class="printbtn sec" onclick="sendXlsx()" style="width:100%;margin-top:8px">Envoyer mes performances (Excel)</button>
+  <button class="printbtn" onclick="sendCarnet()" style="width:100%">Envoyer le carnet d'entraînement</button>
 </div>
 
 <!-- TAB 6 : Entraînement -->
@@ -1857,36 +1856,62 @@ function fileSend(blob,name,type){
 }
 const pdfSend=(doc,name)=>fileSend(doc.output('blob'),name,'application/pdf');
 const pdfIdent=()=>pdfTxt(nomProfil()+(P.classe?' - '+P.classe:''));
+const PB=[20,93,160],PT=[12,192,223],PGr=[31,107,58],PRd=[155,44,44],PLt=[238,246,251],PGy=[110,125,140];
+const fc=(d,c)=>d.setFillColor(c[0],c[1],c[2]),tc=(d,c)=>d.setTextColor(c[0],c[1],c[2]),dc=(d,c)=>d.setDrawColor(c[0],c[1],c[2]);
+function pdfBand(doc,title,sub,right){
+  fc(doc,PB);doc.rect(0,0,210,32,'F');fc(doc,PT);doc.rect(0,32,210,2.2,'F');
+  tc(doc,[255,255,255]);doc.setFont('helvetica','bold');doc.setFontSize(21);doc.text(pdfTxt(title),14,15);
+  doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text(pdfTxt(sub),14,23);
+  doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.text(pdfTxt(right[0]),196,14,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(pdfTxt(right[1]),196,21,{align:'right'});
+}
+function pdfFoot(doc){
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);tc(doc,PGy);
+    doc.text('© Muriel Barreau, CEDREPS, 2026 - Licence CC BY-NC 4.0',14,291);doc.text('Page '+i+' / '+n,196,291,{align:'right'});}
+}
+function pdfChip(doc,x,y,txt,col,w){
+  fc(doc,col);doc.roundedRect(x,y,w,6.4,3.2,3.2,'F');tc(doc,[255,255,255]);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text(pdfTxt(txt),x+w/2,y+4.5,{align:'center'});
+}
 function planDoc(p){
-  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),M=14,W=210;let y=17;
-  doc.setFont('helvetica','bold');doc.setFontSize(19);doc.text("Mon plan d'entraînement",M,y);
-  doc.setFont('helvetica','normal');doc.setFontSize(11);y+=7;
-  doc.text(pdfIdent()+'  |  Séance du '+fdate(p.d)+'  |  '+planTotal(p)+' m',M,y);
-  const rows=[{t:'Échauffement (obligatoire)',s:p.warm.note||'',L:p.warm.L,d:p.warm.L*25,r:'-',f:p.warm.done}];
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),M=14;
+  pdfBand(doc,"Mon plan d'entraînement",'CA1 - Natation Multisprint',[nomProfil(),(P.classe?P.classe+'  |  ':'')+'Séance du '+fdate(p.d)]);
+  const rows=[{k:'w',t:'Échauffement (obligatoire)',s:p.warm.note||'50 m minimum',th:'',L:p.warm.L,d:p.warm.L*25,r:'-',f:p.warm.done}];
   p.items.forEach(it=>{
-    if(it.k==='val')rows.push({t:VAL[it.m].t,s:VAL[it.m].s+(it.m==='one'?'':' - '+optTxt(it.m==='full'?[it.o[0],it.o[1]]:it.o[0])),L:'-',d:VAL[it.m].d,r:'-',f:it.done});
-    else rows.push({t:exOf(it).t,s:'',L:it.L,d:it.L*25,r:(it.r||30)+' s',f:it.done});
+    if(it.k==='val')rows.push({k:'v',t:VAL[it.m].t,s:VAL[it.m].s+(it.m==='one'?'':' - '+optTxt(it.m==='full'?[it.o[0],it.o[1]]:it.o[0])),th:'',L:'-',d:VAL[it.m].d,r:'-',f:it.done});
+    else{const e=exById(it.id);rows.push({k:'e',t:exOf(it).t,s:'',th:e?String(e.th):'',L:it.L,d:it.L*25,r:(it.r||30)+' s',f:it.done});}
   });
-  y+=6;const top=y,n=rows.length,rh=Math.max(5,Math.min(17,(282-top-14)/(n+1))),fs=rh>=13?11:(rh>=10?10:(rh>=7?8.5:7));
-  const X=[M,M+9,M+112,M+132,M+152,M+170];
-  doc.setFillColor(20,93,160);doc.rect(M,y,182,8,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(9.5);
-  ['N°','Exercice','Longueurs','Distance','Récup','Fait'].forEach((h,i)=>doc.text(pdfTxt(h),X[i]+(i?1:2),y+5.4));
-  y+=8;doc.setTextColor(30);
+  const tot=planTotal(p),fait=planFait(p),nb=planNb(p);
+  let y=41;
+  [['Distance totale',tot+' m'],['Éléments',String(nb)],['Faits',fait+' / '+nb]].forEach((c,i)=>{const x=M+i*62;
+    fc(doc,PLt);doc.roundedRect(x,y,58,15,3,3,'F');tc(doc,PB);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(pdfTxt(c[1]),x+5,y+8);
+    tc(doc,PGy);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(pdfTxt(c[0]),x+5,y+12.6);});
+  y+=21;
+  const n=rows.length,rh=Math.max(5,Math.min(17,(284-y-9-8)/n)),fs=rh>=13?11:(rh>=10?10:(rh>=7?8.5:7));
+  const X=[M,M+10,M+104,M+119,M+137,M+157,M+171];
+  fc(doc,PB);doc.rect(M,y,182,8,'F');tc(doc,[255,255,255]);doc.setFont('helvetica','bold');doc.setFontSize(9);
+  ['N°','Exercice','Thème','Longueurs','Distance','Récup','Fait'].forEach((h,i)=>doc.text(pdfTxt(h),X[i]+(i?1:3),y+5.5));
+  y+=8;
+  const col={w:[245,158,11],e:PB,v:[76,195,138]};
   rows.forEach((r,i)=>{
-    if(i%2)doc.setFillColor(238,246,251),doc.rect(M,y,182,rh,'F');
-    doc.setFont('helvetica','bold');doc.setFontSize(fs);doc.text(String(i+1),X[0]+2,y+rh/2+1.3);
-    const lines=doc.splitTextToSize(pdfTxt(r.t),100).slice(0,rh>=13?3:(rh>=9?2:1));
-    doc.text(lines,X[1]+1,y+(rh-(lines.length-1)*fs*0.36)/2+1);
-    if(r.s&&rh>=9){doc.setFont('helvetica','normal');doc.setFontSize(fs-1.5);doc.text(pdfTxt(r.s).slice(0,70),X[1]+1,y+rh-1.2);}
-    doc.setFont('helvetica','normal');doc.setFontSize(fs);
-    [String(r.L),r.d+' m',String(r.r)].forEach((v,j)=>doc.text(pdfTxt(v),X[2+j]+1,y+rh/2+1.3));
-    doc.setDrawColor(20,93,160);doc.setLineWidth(.5);doc.rect(X[5]+3,y+rh/2-2.5,5,5);
-    if(r.f){doc.setFont('helvetica','bold');doc.text('x',X[5]+4.6,y+rh/2+1.4);}
+    if(i%2){fc(doc,PLt);doc.rect(M,y,182,rh,'F');}
+    fc(doc,col[r.k]);doc.rect(M,y,2.2,rh,'F');
+    tc(doc,[30,30,30]);doc.setFont('helvetica','bold');doc.setFontSize(fs);doc.text(String(i+1),X[0]+4.5,y+rh/2+fs*0.18);
+    const lines=doc.splitTextToSize(pdfTxt(r.t),94).slice(0,rh>=13?3:(rh>=9?2:1)),sub=r.s&&rh>=9;
+    const ty=y+(rh-(lines.length-1)*fs*0.37-(sub?3:0))/2+fs*0.15;
+    doc.text(lines,X[1]+1,ty);
+    if(sub){doc.setFont('helvetica','normal');doc.setFontSize(fs-2);tc(doc,PGy);doc.text(pdfTxt(r.s).slice(0,72),X[1]+1,y+rh-1.3);}
+    if(r.th)pdfChip(doc,X[2]+1,y+rh/2-3.2,r.th,PT,7);
+    doc.setFont('helvetica','normal');doc.setFontSize(fs);tc(doc,[30,30,30]);
+    [String(r.L),r.d+' m',String(r.r)].forEach((v,j)=>doc.text(pdfTxt(v),X[3+j]+1.5,y+rh/2+fs*0.18));
+    dc(doc,PB);doc.setLineWidth(.5);doc.rect(X[6]+4,y+rh/2-2.7,5.4,5.4);
+    if(r.f){doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('x',X[6]+5.4,y+rh/2+1.5);}
     y+=rh;
   });
-  doc.setDrawColor(190);doc.setLineWidth(.2);doc.line(M,y,M+182,y);
-  doc.setFontSize(8);doc.setTextColor(120);doc.text('© Muriel Barreau, CEDREPS, 2026 - Licence CC BY-NC 4.0',M,291);
-  return doc;
+  dc(doc,[190,200,210]);doc.setLineWidth(.2);doc.line(M,y,M+182,y);
+  y+=5.5;doc.setFont('helvetica','normal');doc.setFontSize(8.5);tc(doc,PGy);
+  doc.text('Je coche chaque ligne quand elle est faite.  Thèmes : 1 vitesse (plot, mur)  |  2 nager vite et efficace  |  3 respiration  |  4 schéma respiratoire.',M,y);
+  pdfFoot(doc);return doc;
 }
 function planPDF(i){
   if(!nomProfil()||!P.sexe){openProfil();return;}
@@ -1895,67 +1920,61 @@ function planPDF(i){
   pdfSend(planDoc(p),'plan-entrainement-'+p.d+'.pdf');
 }
 function carnetDoc(){
-  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),M=14;let y=17;
-  const chk=h=>{if(y+h>284){doc.addPage();y=16;}};
-  const line=(t,sz,b,col)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(sz);if(Array.isArray(col))doc.setTextColor(col[0],col[1],col[2]);else doc.setTextColor(col||30);doc.splitTextToSize(pdfTxt(t),182).forEach(l=>{chk(sz*0.45);doc.text(l,M,y);y+=sz*0.45+0.8;});};
-  line("Mon carnet d'entraînement - Natation Multisprint",16,1);
-  line(pdfIdent()+'  |  édité le '+new Date().toLocaleDateString('fr-FR'),10,0,90);y+=2;
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),M=14;
+  pdfBand(doc,"Mon carnet d'entraînement",'CA1 - Natation Multisprint',[nomProfil(),(P.classe?P.classe+'  |  ':'')+'édité le '+new Date().toLocaleDateString('fr-FR')]);
+  let y=41;const chk=h=>{if(y+h>283){doc.addPage();y=16;}};
+  const all=[];CAR.forEach(e=>eList(e).forEach(x=>all.push({t:+x.t,cb:+x.cb,p:scoreOf(e.sexe,x.t,x.cb)||0})));
+  const best=all.length?all.reduce((b,x)=>x.p>b.p?x:b,all[0]):null;
+  [['Séances',String(new Set(CAR.map(e=>e.d).concat(PLH.map(q=>q.d))).size)],['Meilleur sprint',best?f2(best.t)+' s':'-',best?best.cb+' CB - '+best.p+' pts':''],['Contrats validés',String(nbOk())],['Points contrats',ptsContrats()+' pts']].forEach((c,i)=>{
+    const x=M+i*46;fc(doc,PLt);doc.roundedRect(x,y,43,19,3,3,'F');tc(doc,PB);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(pdfTxt(c[1]),x+4,y+8.5);
+    tc(doc,PGy);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(pdfTxt(c[0]),x+4,y+13);if(c[2])doc.text(pdfTxt(c[2]),x+4,y+16.8);});
+  y+=26;
   const dates=[...new Set(CAR.map(e=>e.d).concat(PLH.map(q=>q.d)))].sort().reverse();
-  if(!dates.length)line('Aucune séance enregistrée.',11);
+  if(!dates.length){tc(doc,PGy);doc.setFontSize(11);doc.text('Aucune séance enregistrée.',M,y);}
   dates.forEach(d=>{
-    const ci=CAR.findIndex(x=>x.d===d),e=CAR[ci],pi=PLH.findIndex(q=>q.d===d);
-    chk(30);doc.setFillColor(20,93,160);doc.rect(M,y-4,182,7,'F');
-    doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(pdfTxt('Séance du '+fdate(d)+(e?'  -  '+modeLab(e.mode):'')),M+2,y+0.8);y+=8;
+    const ci=CAR.findIndex(x=>x.d===d),e=CAR[ci],pi=PLH.findIndex(q=>q.d===d),L=e?eList(e):[];
+    chk(e?30+L.length*5.8:40);fc(doc,PB);doc.roundedRect(M,y,182,8,2,2,'F');tc(doc,[255,255,255]);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.text(pdfTxt('Séance du '+fdate(d)),M+4,y+5.5);
+    if(e)pdfChip(doc,M+182-4-34,y+0.8,modeLab(e.mode),PT,34);
+    y+=11;
     if(e){
-      eList(e).forEach((x,i)=>line('Sprint '+(i+1)+' : '+f2(x.t)+' s  |  '+x.cb+' CB  |  '+(scoreOf(e.sexe,x.t,x.cb)||0)+' pts',10.5));
-      const pr=progInfo(e,CAR[ci+1]);
-      line((progLab[pr.k]?progLab[pr.k]+' - ':'')+pr.txt,10,1,pr.k==='up'?[31,107,58]:pr.k==='down'?[155,44,44]:60);
-      if(e.ctr)line('Contrat : moins de '+f1(e.ctr.tMax)+' s et '+e.ctr.cbMax+' CB max - '+e.ctr.n+' essai(s), '+e.ctr.s+' réussite(s)'+(e.ctr.ok?' - VALIDÉ':''),10);
+      const W=[14,34,24,36,28];let x0=M;
+      fc(doc,PLt);doc.rect(M,y,182,6,'F');tc(doc,PB);doc.setFont('helvetica','bold');doc.setFontSize(9);
+      ['Sprint','Temps','CB','Fréquence','Points'].forEach((h,i)=>{doc.text(h,M+3+W.slice(0,i).reduce((a,b)=>a+b,0),y+4.2);});y+=6;
+      const bp=Math.max(...L.map(x=>scoreOf(e.sexe,x.t,x.cb)||0));
+      L.forEach((x,i)=>{chk(6);const p=scoreOf(e.sexe,x.t,x.cb)||0,hi=p===bp&&L.length>1;
+        if(hi){fc(doc,[221,243,228]);doc.rect(M,y,182,5.8,'F');}
+        doc.setFont('helvetica',hi?'bold':'normal');doc.setFontSize(9.5);tc(doc,[30,30,30]);
+        [String(i+1),f2(x.t)+' s',String(x.cb),(x.cb*30/x.t).toFixed(1).replace('.',',')+' cy/min',p+' pts'].forEach((v,j)=>doc.text(pdfTxt(v),M+3+W.slice(0,j).reduce((a,b)=>a+b,0),y+4.1));
+        dc(doc,[225,232,238]);doc.setLineWidth(.15);doc.line(M,y+5.8,M+182,y+5.8);y+=5.8;});
+      y+=2.5;chk(14);
+      const pr=progInfo(e,CAR[ci+1]),pc=pr.k==='up'?PGr:pr.k==='down'?PRd:PGy;
+      fc(doc,pc);doc.roundedRect(M,y,182,7,2,2,'F');tc(doc,[255,255,255]);fc(doc,[255,255,255]);
+      if(pr.k==='up')doc.triangle(M+4,y+5.2,M+9,y+5.2,M+6.5,y+1.8,'F');else if(pr.k==='down')doc.triangle(M+4,y+1.8,M+9,y+1.8,M+6.5,y+5.2,'F');else doc.rect(M+4,y+2.6,5,1.1,'F'),doc.rect(M+4,y+4,5,1.1,'F');
+      doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(pdfTxt(pr.k==='first'?pr.txt:progLab[pr.k]+' - '+pr.txt),M+12,y+4.8);y+=9.5;
+      if(e.ctr){chk(8);doc.setFont('helvetica','normal');doc.setFontSize(9.5);tc(doc,[30,30,30]);
+        doc.text(pdfTxt('Contrat : moins de '+f1(e.ctr.tMax)+' s et '+e.ctr.cbMax+' CB max  |  '+e.ctr.n+' essai(s)  |  '+e.ctr.s+' réussite(s)'),M+1,y+4);
+        pdfChip(doc,M+182-30,y,e.ctr.ok?'VALIDÉ':'EN COURS',e.ctr.ok?PGr:PGy,30);y+=9;}
     }
-    if(pi>=0){const q=PLH[pi];line("Plan d'entraînement : "+planTotal(q)+' m, '+planFait(q)+' / '+planNb(q)+' faits',10.5,1);
-      line('Échauffement : '+q.warm.L*25+' m'+(q.warm.done?' (fait)':''),9.5,0,80);
-      q.items.forEach(it=>line((it.k==='val'?VAL[it.m].t:exOf(it).t+' ('+it.L+' x 25 m, récup '+(it.r||30)+' s)')+(it.done?' (fait)':''),9.5,0,80));}
+    if(pi>=0){
+      const q=PLH[pi];chk(22);
+      doc.setFont('helvetica','bold');doc.setFontSize(10);tc(doc,PB);doc.text(pdfTxt("Plan d'entraînement : "+planTotal(q)+' m  |  '+planFait(q)+' / '+planNb(q)+' faits'),M+1,y+3);y+=5;
+      const R=[['Échauffement (obligatoire)',q.warm.L+' x 25 m','-',q.warm.done]].concat(q.items.map(it=>it.k==='val'?[VAL[it.m].t,VAL[it.m].d+' m','-',it.done]:[exOf(it).t,it.L+' x 25 m',(it.r||30)+' s',it.done]));
+      R.forEach((r,i)=>{chk(5.6);if(i%2){fc(doc,PLt);doc.rect(M,y,182,5.4,'F');}
+        doc.setFont('helvetica','normal');doc.setFontSize(8.5);tc(doc,[30,30,30]);
+        doc.text(pdfTxt(doc.splitTextToSize(pdfTxt(r[0]),112)[0]),M+2,y+3.9);doc.text(pdfTxt(r[1]),M+118,y+3.9);doc.text(pdfTxt(r[2]),M+148,y+3.9);
+        dc(doc,PB);doc.setLineWidth(.35);doc.rect(M+170,y+0.9,3.6,3.6);if(r[3]){doc.setFont('helvetica','bold');doc.text('x',M+171,y+3.9);}
+        y+=5.4;});
+      y+=3;
+    }
     y+=4;
   });
-  if(C.length||nbOk()){chk(20);line('Contrats : '+nbOk()+' validé(s) = '+ptsContrats()+' pts',11,1);C.forEach(c=>line('- '+(c.txt||'Contrat')+(c.ok?' (validé)':''),9.5,0,80));}
-  doc.setFontSize(8);doc.setTextColor(120);doc.text('© Muriel Barreau, CEDREPS, 2026 - Licence CC BY-NC 4.0',M,291);
-  return doc;
+  if(C.length){chk(20);doc.setFont('helvetica','bold');doc.setFontSize(11);tc(doc,PB);doc.text('Contrats fixés',M,y+3);y+=7;
+    C.forEach(c=>{chk(6);doc.setFont('helvetica','normal');doc.setFontSize(9.5);tc(doc,[30,30,30]);doc.text(pdfTxt('- '+(c.txt||'Contrat')+(c.ok?'  (validé)':'')),M+2,y+3);y+=5.5;});}
+  pdfFoot(doc);return doc;
 }
 function sendCarnet(){
   if(!nomProfil()||!P.sexe){openProfil();return;}
   pdfSend(carnetDoc(),'carnet-entrainement-'+todayISO()+'.pdf');
-}
-/* Excel (.xlsx) sans bibliothèque */
-function crc32(u){let t=crc32.t;if(!t){t=crc32.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}}let r=-1;for(let i=0;i<u.length;i++)r=t[(r^u[i])&255]^(r>>>8);return(r^-1)>>>0;}
-function zipStore(files){
-  const enc=new TextEncoder(),loc=[],cen=[];let off=0;
-  files.forEach(f=>{const nb=enc.encode(f.n),d=enc.encode(f.d),crc=crc32(d),sz=d.length;
-    const lh=new Uint8Array(30+nb.length),v=new DataView(lh.buffer);
-    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,0x21,true);v.setUint32(14,crc,true);v.setUint32(18,sz,true);v.setUint32(22,sz,true);v.setUint16(26,nb.length,true);lh.set(nb,30);
-    const ch=new Uint8Array(46+nb.length),c=new DataView(ch.buffer);
-    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);ch.set(nb,46);
-    loc.push(lh,d);cen.push(ch);off+=lh.length+sz;});
-  const cs=cen.reduce((a,x)=>a+x.length,0),eo=new Uint8Array(22),e=new DataView(eo.buffer);
-  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
-  return new Blob([...loc,...cen,eo],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-}
-const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function xlsxBlob(rows){
-  const col=i=>String.fromCharCode(65+i);
-  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>v===''||v==null?'':(typeof v==='number'?'<c r="'+col(j)+(i+1)+'"><v>'+v+'</v></c>':'<c r="'+col(j)+(i+1)+'" t="inlineStr"><is><t>'+xe(v)+'</t></is></c>')).join('')+'</row>').join('')+'</sheetData></worksheet>';
-  return zipStore([
-    {n:'[Content_Types].xml',d:'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'},
-    {n:'_rels/.rels',d:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
-    {n:'xl/workbook.xml',d:'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Performances" sheetId="1" r:id="rId1"/></sheets></workbook>'},
-    {n:'xl/_rels/workbook.xml.rels',d:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'},
-    {n:'xl/worksheets/sheet1.xml',d:sheet}]);
-}
-function sendXlsx(){
-  if(!nomProfil()||!P.sexe){openProfil();return;}
-  if(!CAR.length){toast('Aucune performance enregistrée');return;}
-  const rows=[['Date','Nom','Prénom','Classe','Épreuve','N° sprint','Temps (s)','CB','Fréquence (cy/min)','Points']];
-  CAR.slice().reverse().forEach(e=>eList(e).forEach((x,i)=>rows.push([e.d,P.nom,P.prenom,P.classe||'',modeLab(e.mode),i+1,+(+x.t).toFixed(2),+x.cb,+(x.cb*30/x.t).toFixed(1),scoreOf(e.sexe,x.t,x.cb)||0])));
-  fileSend(xlsxBlob(rows),'performances-'+(P.nom||'eleve')+'-'+todayISO()+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 }
 
 /* ---------- Bilan ---------- */

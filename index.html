@@ -695,10 +695,10 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
 .exC{margin:6px 0 8px;padding-left:18px;font-size:13.5px;color:var(--ink);line-height:1.35}
 .exF{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .exF .small{margin:0}
-.stp{display:inline-flex;align-items:center;gap:6px;background:#EEF6FB;border-radius:999px;padding:3px}
-.stp button{width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--blue);font-size:18px;font-weight:900;cursor:pointer;padding:0}
-.stp button:disabled{opacity:.35;cursor:not-allowed}
-.stp b{min-width:24px;text-align:center}
+.stq{display:inline-flex;align-items:center;gap:6px;background:#EEF6FB;border-radius:999px;padding:3px}
+.stq button{width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--blue);font-size:18px;font-weight:900;cursor:pointer;padding:0}
+.stq button:disabled{opacity:.35;cursor:not-allowed}
+.stq b{min-width:24px;text-align:center}
 .pCtl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:13.5px}
 .pCtl select,.pDateRow input{padding:6px 8px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13.5px}
 .pdone{display:inline-flex;gap:6px;align-items:center;margin-top:6px;font-size:13.5px;font-weight:700}
@@ -714,7 +714,35 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
 .jt{width:100%;border-collapse:collapse;font-size:14px}.jt th,.jt td{padding:6px;border-bottom:1px solid var(--border);text-align:center}.jt th{color:var(--muted);font-size:12.5px}
 /* mise à jour automatique */
 .updBar{position:fixed;z-index:80;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#145DA0,#0CC0DF);color:#fff;font-weight:800;font-size:14px}
+.updBar.hidden{display:none}
 .updBar button{border:none;border-radius:999px;padding:8px 14px;background:#fff;color:#145DA0;font-weight:900;cursor:pointer;white-space:nowrap}
+
+/* plan d'entraînement : lignes compactes */
+.planTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.planChips{display:flex;gap:6px}
+.pbar{height:9px;border-radius:99px;background:#DCEAF3;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0CC0DF,#7ED957);transition:width .3s}
+.pr{display:flex;align-items:stretch;background:#fff;border:1px solid var(--border);border-radius:14px;margin:7px 0;overflow:hidden}
+.pr .stripe{flex:0 0 5px;background:var(--c)}
+.pr.w{--c:#F59F0B}.pr.e{--c:#145DA0}.pr.v{--c:#4CC38A}
+.pr .pm{flex:1;min-width:0;padding:8px 10px 8px 9px}
+.pr .l1{display:flex;align-items:center;gap:8px}
+.pr .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.pr .tt{flex:1;min-width:0;font-weight:800;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pr .th{flex:0 0 auto;border-radius:99px;background:#0CC0DF;color:#fff;font-size:10.5px;font-weight:900;padding:2px 7px}
+.pr .okb{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--c);background:#fff;color:#fff;font-weight:900;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pr .okb.on{background:var(--c)}
+.pr .l2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--ink)}
+.pr .l2 select{width:auto;max-width:100%;flex:0 0 auto;padding:3px 2px 3px 6px;font-size:12px;border-radius:8px;border:1.5px solid var(--border);background:#fff}
+.pr .stq{gap:3px;padding:2px}
+.pr .stq button{width:24px;height:24px;font-size:14px}
+.pr .stq b{min-width:18px;font-size:13px}
+.pr .l2{gap:5px}
+.pr .btn-s{padding:6px 11px;font-size:12.5px}
+.pr .mini{display:grid;grid-template-columns:repeat(2,28px);gap:4px;align-self:center;padding:0 8px 0 0}
+.planTop input{width:auto;flex:0 0 auto;padding:6px 8px;font-size:13px}
+.pr .mini button{width:28px;height:28px;border:0;border-radius:8px;background:#EEF6FB;color:var(--blue);font-weight:900;font-size:13px;padding:0;cursor:pointer}
+.pr .mini button:disabled{opacity:.3;cursor:not-allowed}
 /* options de récup : une couleur par option */
 .serieBox .sel:nth-child(1){--oc:#2E9E5B;--ot:#E3F5EA}
 .serieBox .sel:nth-child(2){--oc:#E07B10;--ot:#FDEBD5}
@@ -1669,9 +1697,9 @@ const planTotal=p=>p.warm.L*25+p.items.reduce((a,it)=>a+itDist(it),0);
 const planNb=p=>1+p.items.length;
 const planFait=p=>(p.warm.done?1:0)+p.items.filter(x=>x.done).length;
 const planCount=id=>PL.items.filter(x=>x.k==='ex'&&x.id===id).length;
-const stp=(fm,fp,L,min)=>'<span class="stp"><button onclick="'+fm+'" aria-label="Une longueur de moins"'+(L<=min?' disabled':'')+'>−</button><b>'+L+'</b><button onclick="'+fp+'" aria-label="Une longueur de plus"'+(L>=12?' disabled':'')+'>+</button></span>';
-const recSel=(i,it)=>'<select onchange="planRec('+i+',this.value)" aria-label="Récupération en secondes">'+RECS.map(v=>'<option value="'+v+'"'+((it.r||30)===v?' selected':'')+'>'+v+' s</option>').join('')+'</select>';
-const optSel=(i,j,it)=>'<select onchange="planOpt('+i+','+j+',this.value)" aria-label="Option de récupération">'+[1,2,3].map(n=>'<option value="'+n+'"'+(it.o[j]===n?' selected':'')+'>Option '+n+' · '+OPT[n].txt+'</option>').join('')+'</select>';
+const stp=(fm,fp,L,min)=>'<span class="stq"><button onclick="'+fm+'" aria-label="Une longueur de moins"'+(L<=min?' disabled':'')+'>−</button><b>'+L+'</b><button onclick="'+fp+'" aria-label="Une longueur de plus"'+(L>=12?' disabled':'')+'>+</button></span>';
+const recSel=(i,it)=>'<select onchange="planRec('+i+',this.value)" aria-label="Récupération en secondes">'+RECS.map(v=>'<option value="'+v+'"'+((it.r||30)===v?' selected':'')+'>récup '+v+' s</option>').join('')+'</select>';
+const optSel=(i,j,it)=>'<select onchange="planOpt('+i+','+j+',this.value)" aria-label="Option de récupération">'+[1,2,3].map(n=>'<option value="'+n+'"'+(it.o[j]===n?' selected':'')+'>Opt. '+n+' · '+OPT[n].txt+'</option>').join('')+'</select>';
 
 function planPool(){const pool=H.slice();for(let i=0;i<nS();i++)if(S.t[i]>0&&S.cb[i]>0)pool.push({t:S.t[i],cb:S.cb[i]});return pool;}
 function enDiag(){
@@ -1707,24 +1735,25 @@ function enVal(){
 }
 function enPlan(){
   const el=$('enPlan');if(!el)return;
-  let h='<div class="pDateRow"><label class="small" for="pDate" style="font-weight:800;margin:0">Date de la séance</label><input type="date" id="pDate" value="'+esc(PL.d)+'" onchange="planDate(this.value)"></div>';
-  h+='<div class="planTot"><span class="cjP ok">'+planTotal(PL)+' m au total</span><span class="cjP">'+planFait(PL)+' / '+planNb(PL)+' faits</span></div>';
-  h+='<div class="planRow"><div class="pn">1</div><div class="pb"><b>Échauffement</b> <span class="small">(obligatoire)</span>'+(PL.warm.note?'<div class="small" style="margin:2px 0 0">'+esc(PL.warm.note)+'</div>':'')+'<div class="pCtl">'+PL.warm.L+' longueurs · <b>'+PL.warm.L*25+' m</b></div><label class="pdone"><input type="checkbox" '+(PL.warm.done?'checked':'')+' onchange="warmDone()"> fait</label></div></div>';
-  const last=PL.items.length-1;
+  const nb=planNb(PL),fait=planFait(PL),last=PL.items.length-1;
+  const ok=(on,fn)=>'<button class="okb'+(on?' on':'')+'" onclick="'+fn+'" aria-label="Fait" aria-pressed="'+!!on+'">✓</button>';
+  let h='<div class="planTop"><div class="planChips"><span class="cjP ok">'+planTotal(PL)+' m</span><span class="cjP">'+nb+' éléments</span></div><input type="date" id="pDate" aria-label="Date de la séance" value="'+esc(PL.d)+'" onchange="planDate(this.value)"></div>';
+  h+='<div class="pbar" role="progressbar" aria-valuenow="'+fait+'" aria-valuemax="'+nb+'"><i style="width:'+Math.round(fait/nb*100)+'%"></i></div><div class="small" style="margin:4px 0 6px"><b>'+fait+' / '+nb+'</b> faits</div>';
+  h+='<div class="pr w"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">1</span><span class="tt">Échauffement <span class="small">(obligatoire)</span></span>'+ok(PL.warm.done,'warmDone()')+'</div><div class="l2"><b>'+PL.warm.L+' × 25 m = '+PL.warm.L*25+' m</b>'+(PL.warm.note?'<span class="small">· '+esc(PL.warm.note)+'</span>':'')+'</div></div></div>';
   h+=PL.items.map((it,i)=>{
-    const n=i+2,done='<label class="pdone"><input type="checkbox" '+(it.done?'checked':'')+' onchange="planDone('+i+')"> fait</label>';
-    const btn='<div class="pbtn"><button onclick="planMove('+i+',-1)" aria-label="Monter"'+(i===0?' disabled':'')+'>↑</button><button onclick="planMove('+i+',1)" aria-label="Descendre"'+(i===last?' disabled':'')+'>↓</button><button onclick="planDup('+i+')" aria-label="Dupliquer : refaire cet élément à un autre moment" title="Refaire à un autre moment">×2</button><button onclick="planDel('+i+')" aria-label="Supprimer">✕</button></div>';
+    const mini='<div class="mini"><button onclick="planMove('+i+',-1)" aria-label="Monter"'+(i===0?' disabled':'')+'>↑</button><button onclick="planMove('+i+',1)" aria-label="Descendre"'+(i===last?' disabled':'')+'>↓</button><button onclick="planDup('+i+')" aria-label="Refaire à un autre moment" title="Refaire à un autre moment">×2</button><button onclick="planDel('+i+')" aria-label="Supprimer">✕</button></div>';
     if(it.k==='val'){
-      return '<div class="planRow"><div class="pn">'+n+'</div><div class="pb"><b>'+VAL[it.m].t+'</b> <span class="small">'+VAL[it.m].d+' m</span>'
-        +(it.m==='one'?'<div class="small" style="margin:2px 0 0">Sans option de récupération</div>':'<div class="pCtl">'+(it.m==='full'?'Série 1 '+optSel(i,0,it)+' Série 2 '+optSel(i,1,it):optSel(i,0,it))+'</div>')
-        +'<div class="pCtl"><button class="btn-s" onclick="planGo('+i+')">Je le nage →</button></div>'+done+'</div>'+btn+'</div>';
+      return '<div class="pr v"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">'+(i+2)+'</span><span class="tt">'+VAL[it.m].t+' <span class="small">'+VAL[it.m].d+' m</span></span>'+ok(it.done,'planDone('+i+')')+'</div><div class="l2">'
+        +(it.m==='one'?'<span class="small">sans option</span>':(it.m==='full'?'S1 '+optSel(i,0,it)+' S2 '+optSel(i,1,it):optSel(i,0,it)))
+        +'<button class="btn-s" onclick="planGo('+i+')">Je le nage →</button></div></div>'+mini+'</div>';
     }
-    const e=exOf(it);
-    return '<div class="planRow"><div class="pn">'+n+'</div><div class="pb"><b>'+esc(e.t)+'</b><div class="pCtl">'+stp('planStep('+i+',-1)','planStep('+i+',1)',it.L,1)+' longueur'+(it.L>1?'s':'')+' = <b>'+it.L*25+' m</b></div><div class="pCtl">Récup '+recSel(i,it)+'</div>'+done+'</div>'+btn+'</div>';
+    const e=exOf(it),ex=exById(it.id);
+    return '<div class="pr e"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">'+(i+2)+'</span><span class="tt">'+esc(e.t)+'</span>'+(ex?'<span class="th">T'+ex.th+'</span>':'')+ok(it.done,'planDone('+i+')')+'</div><div class="l2">'
+      +stp('planStep('+i+',-1)','planStep('+i+',1)',it.L,1)+'<span>= <b>'+it.L*25+' m</b></span>'+recSel(i,it)+'</div></div>'+mini+'</div>';
   }).join('');
-  if(!PL.items.length)h+='<p class="small" style="margin-top:10px">Ajoute des exercices du corps de séance, puis une épreuve de validation.</p>';
-  else h+='<p class="small" style="margin-top:10px">↑ ↓ : changer l\'ordre · ×2 : refaire un exercice à un autre moment · ✕ : supprimer.</p>';
-  h+='<div class="btnbar"><button class="printbtn" onclick="planSave()">Enregistrer dans mon carnet</button><button class="printbtn sec" onclick="planPDF(-1)">Envoyer en PDF</button></div><button class="plink" onclick="planNew()">Nouveau plan</button>';
+  if(!PL.items.length)h+='<p class="small" style="margin-top:8px">Ajoute des exercices du corps de séance, puis une épreuve de validation.</p>';
+  else h+='<p class="small" style="margin:8px 0 0">↑ ↓ ordre · ×2 refaire plus tard · ✕ supprimer · T1 à T4 : thème de l\'exercice</p>';
+  h+='<div class="btnbar" style="margin-top:10px"><button class="printbtn" onclick="planSave()">Enregistrer dans mon carnet</button><button class="printbtn sec" onclick="planPDF(-1)">Envoyer</button></div><button class="plink" onclick="planNew()">Nouveau plan</button>';
   el.innerHTML=h;
 }
 function renderEntrainement(){enDiag();enWarm();enTheme();enVal();enPlan();}
@@ -2227,6 +2256,7 @@ function coachCsv(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='observations-multisprint.csv';document.body.appendChild(a);a.click();a.remove();toast('Tableau exporté');
 }
 
+const APP_BUILD='2026.12.05';
 /* ---------- Démarrage ---------- */
 renderPerf();majProfChip();if(!profilOK())openProfil();
 
@@ -2236,11 +2266,18 @@ function offlineStatus(){
   if(!('serviceWorker' in navigator)){el.textContent="Ce navigateur ne permet pas l'utilisation hors ligne.";return;}
   el.textContent=navigator.serviceWorker.controller?"✓ L'application est disponible hors ligne sur cet appareil (version "+APP_BUILD+"), et se met à jour toute seule.":"Ouvre l'application une fois avec du réseau, puis recharge-la : elle fonctionnera ensuite hors ligne.";
 }
-const APP_BUILD='2026.12.04';
 let updReady=false,lastCheck=Date.now();
 const busy=()=>ph==='run'||ph==='rec'||ph==='pause';
-function applyUpdate(){if(busy()){toast('Termine ton sprint, puis mets à jour');return;}location.reload();}
-function updateFound(){updReady=true;const b=document.getElementById('updBar');if(b)b.classList.remove('hidden');}
+function hideUpd(){const b=document.getElementById('updBar');if(b)b.classList.add('hidden');}
+function applyUpdate(){if(busy()){toast('Termine ton sprint, puis mets à jour');return;}hideUpd();updReady=false;location.reload();}
+async function updateFound(){
+  /* le bandeau n'apparaît que si la version en cache est vraiment différente de celle qui tourne */
+  try{
+    const t=await (await fetch('index.html')).text(),m=t.match(/const APP_BUILD='([^']+)'/);
+    if(m&&m[1]===APP_BUILD){updReady=false;hideUpd();return;}
+  }catch(_){}
+  updReady=true;const b=document.getElementById('updBar');if(b)b.classList.remove('hidden');
+}
 function checkUpdate(force){
   if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)return;
   if(!force&&Date.now()-lastCheck<15*60*1000)return;

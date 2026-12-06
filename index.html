@@ -722,27 +722,35 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
 .planChips{display:flex;gap:6px}
 .pbar{height:9px;border-radius:99px;background:#DCEAF3;overflow:hidden}
 .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0CC0DF,#7ED957);transition:width .3s}
-.pr{display:flex;align-items:stretch;background:#fff;border:1px solid var(--border);border-radius:14px;margin:7px 0;overflow:hidden}
-.pr .stripe{flex:0 0 5px;background:var(--c)}
-.pr.w{--c:#F59F0B}.pr.e{--c:#145DA0}.pr.v{--c:#4CC38A}
-.pr .pm{flex:1;min-width:0;padding:8px 10px 8px 9px}
-.pr .l1{display:flex;align-items:center;gap:8px}
-.pr .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center}
-.pr .tt{flex:1;min-width:0;font-weight:800;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pr .th{flex:0 0 auto;border-radius:99px;background:#0CC0DF;color:#fff;font-size:10.5px;font-weight:900;padding:2px 7px}
-.pr .okb{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--c);background:#fff;color:#fff;font-weight:900;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.pr .okb.on{background:var(--c)}
-.pr .l2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--ink)}
-.pr .l2 select{width:auto;max-width:100%;flex:0 0 auto;padding:3px 2px 3px 6px;font-size:12px;border-radius:8px;border:1.5px solid var(--border);background:#fff}
-.pr .stq{gap:3px;padding:2px}
-.pr .stq button{width:24px;height:24px;font-size:14px}
-.pr .stq b{min-width:18px;font-size:13px}
-.pr .l2{gap:5px}
-.pr .btn-s{padding:6px 11px;font-size:12.5px}
-.pr .mini{display:grid;grid-template-columns:repeat(2,28px);gap:4px;align-self:center;padding:0 8px 0 0}
+.prow{display:flex;align-items:stretch;background:#fff;border:1px solid var(--border);border-radius:14px;margin:7px 0;overflow:hidden}
+.prow .stripe{flex:0 0 5px;background:var(--c)}
+.prow.w{--c:#F59F0B}.prow.e{--c:#145DA0}.prow.v{--c:#4CC38A}
+.prow .pm{flex:1;min-width:0;padding:8px 10px 8px 9px}
+.prow .l1{display:flex;align-items:center;gap:8px}
+.prow .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.prow .tt{flex:1;min-width:0;font-weight:800;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.prow .th{flex:0 0 auto;border-radius:99px;background:#0CC0DF;color:#fff;font-size:10.5px;font-weight:900;padding:2px 7px}
+.prow .okb{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--c);background:#fff;color:#fff;font-weight:900;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.prow .okb.on{background:var(--c)}
+.prow .l2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--ink)}
+.prow .l2 select{width:auto;max-width:100%;flex:0 0 auto;padding:3px 2px 3px 6px;font-size:12px;border-radius:8px;border:1.5px solid var(--border);background:#fff}
+.assoc{margin:8px 0 2px;font-size:13px;font-weight:700}.assoc select{width:100%;margin-top:4px;padding:8px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13.5px}
+.prow .stq{gap:3px;padding:2px}
+.prow .stq button{width:24px;height:24px;font-size:14px}
+.prow .stq b{min-width:18px;font-size:13px}
+.prow .l2{gap:5px}
+.prow .btn-s{padding:6px 11px;font-size:12.5px}
+.prow .mini{display:grid;grid-template-columns:repeat(2,28px);gap:4px;align-self:center;padding:0 8px 0 0}
 .planTop input{width:auto;flex:0 0 auto;padding:6px 8px;font-size:13px}
-.pr .mini button{width:28px;height:28px;border:0;border-radius:8px;background:#EEF6FB;color:var(--blue);font-weight:900;font-size:13px;padding:0;cursor:pointer}
-.pr .mini button:disabled{opacity:.3;cursor:not-allowed}
+.prow .mini button{width:28px;height:28px;border:0;border-radius:8px;background:#EEF6FB;color:var(--blue);font-weight:900;font-size:13px;padding:0;cursor:pointer}
+.prow .mini button:disabled{opacity:.3;cursor:not-allowed}
+/* barème : cellules carrées */
+.barWrap2{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.bmat{table-layout:fixed !important;min-width:0 !important;max-width:none !important;margin:0 auto !important;border-spacing:1px}
+.bmat th,.bmat td{width:var(--cs,18px) !important;height:var(--cs,18px) !important;padding:0 !important;box-sizing:border-box;font-size:var(--cf,9px) !important;line-height:1 !important;text-align:center;vertical-align:middle}
+.bmat th:first-child{width:40px !important;font-size:9px !important}
+.bmat td.hit{padding:0 !important}
+.bmat .badge{min-width:0;width:calc(var(--cs,17px) - 5px);height:calc(var(--cs,17px) - 5px);padding:0;font-size:calc(var(--cs,17px)*0.5);vertical-align:middle}
 /* options de récup : une couleur par option */
 .serieBox .sel:nth-child(1){--oc:#2E9E5B;--ot:#E3F5EA}
 .serieBox .sel:nth-child(2){--oc:#E07B10;--ot:#FDEBD5}
@@ -921,7 +929,8 @@ html.has-sheet #scroll>header,html.has-sheet #scroll>main,html.has-sheet #scroll
 <div id="tab4" class="hidden">
   <h1 class="t1">Carnet</h1>
   <div id="recordBox"></div>
-  <div class="card"><h2>Mes séances<small>Pour chaque date : mes performances, mon contrat et mon plan d'entraînement.</small></h2>
+  <div class="card"><h2>Mon carnet<small>Chaque performance peut être associée à un plan d'entraînement.</small></h2>
+    <div class="pillsOpt two" style="margin:0 0 12px"><label class="sx"><input type="radio" name="carView" value="perf" checked onchange="setCarView('perf')"><span><b>Mes performances</b></span></label><label class="sx"><input type="radio" name="carView" value="plans" onchange="setCarView('plans')"><span><b>Mes plans d'entraînement</b></span></label></div>
     <div id="seList"></div>
     <button class="plink" onclick="showTab(6)">Préparer un plan d'entraînement →</button>
   </div>
@@ -1739,16 +1748,16 @@ function enPlan(){
   const ok=(on,fn)=>'<button class="okb'+(on?' on':'')+'" onclick="'+fn+'" aria-label="Fait" aria-pressed="'+!!on+'">✓</button>';
   let h='<div class="planTop"><div class="planChips"><span class="cjP ok">'+planTotal(PL)+' m</span><span class="cjP">'+nb+' éléments</span></div><input type="date" id="pDate" aria-label="Date de la séance" value="'+esc(PL.d)+'" onchange="planDate(this.value)"></div>';
   h+='<div class="pbar" role="progressbar" aria-valuenow="'+fait+'" aria-valuemax="'+nb+'"><i style="width:'+Math.round(fait/nb*100)+'%"></i></div><div class="small" style="margin:4px 0 6px"><b>'+fait+' / '+nb+'</b> faits</div>';
-  h+='<div class="pr w"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">1</span><span class="tt">Échauffement <span class="small">(obligatoire)</span></span>'+ok(PL.warm.done,'warmDone()')+'</div><div class="l2"><b>'+PL.warm.L+' × 25 m = '+PL.warm.L*25+' m</b>'+(PL.warm.note?'<span class="small">· '+esc(PL.warm.note)+'</span>':'')+'</div></div></div>';
+  h+='<div class="prow w"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">1</span><span class="tt">Échauffement <span class="small">(obligatoire)</span></span>'+ok(PL.warm.done,'warmDone()')+'</div><div class="l2"><b>'+PL.warm.L+' × 25 m = '+PL.warm.L*25+' m</b>'+(PL.warm.note?'<span class="small">· '+esc(PL.warm.note)+'</span>':'')+'</div></div></div>';
   h+=PL.items.map((it,i)=>{
     const mini='<div class="mini"><button onclick="planMove('+i+',-1)" aria-label="Monter"'+(i===0?' disabled':'')+'>↑</button><button onclick="planMove('+i+',1)" aria-label="Descendre"'+(i===last?' disabled':'')+'>↓</button><button onclick="planDup('+i+')" aria-label="Refaire à un autre moment" title="Refaire à un autre moment">×2</button><button onclick="planDel('+i+')" aria-label="Supprimer">✕</button></div>';
     if(it.k==='val'){
-      return '<div class="pr v"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">'+(i+2)+'</span><span class="tt">'+VAL[it.m].t+' <span class="small">'+VAL[it.m].d+' m</span></span>'+ok(it.done,'planDone('+i+')')+'</div><div class="l2">'
+      return '<div class="prow v"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">'+(i+2)+'</span><span class="tt">'+VAL[it.m].t+' <span class="small">'+VAL[it.m].d+' m</span></span>'+ok(it.done,'planDone('+i+')')+'</div><div class="l2">'
         +(it.m==='one'?'<span class="small">sans option</span>':(it.m==='full'?'S1 '+optSel(i,0,it)+' S2 '+optSel(i,1,it):optSel(i,0,it)))
         +'<button class="btn-s" onclick="planGo('+i+')">Je le nage →</button></div></div>'+mini+'</div>';
     }
     const e=exOf(it),ex=exById(it.id);
-    return '<div class="pr e"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">'+(i+2)+'</span><span class="tt">'+esc(e.t)+'</span>'+(ex?'<span class="th">T'+ex.th+'</span>':'')+ok(it.done,'planDone('+i+')')+'</div><div class="l2">'
+    return '<div class="prow e"><div class="stripe"></div><div class="pm"><div class="l1"><span class="n">'+(i+2)+'</span><span class="tt">'+esc(e.t)+'</span>'+(ex?'<span class="th">T'+ex.th+'</span>':'')+ok(it.done,'planDone('+i+')')+'</div><div class="l2">'
       +stp('planStep('+i+',-1)','planStep('+i+',1)',it.L,1)+'<span>= <b>'+it.L*25+' m</b></span>'+recSel(i,it)+'</div></div>'+mini+'</div>';
   }).join('');
   if(!PL.items.length)h+='<p class="small" style="margin-top:8px">Ajoute des exercices du corps de séance, puis une épreuve de validation.</p>';
@@ -1838,7 +1847,7 @@ function saveDay(){
     t:one?[best.t,null,null,null]:S.t.slice(),cb:one?[best.cb,null,null,null]:S.cb.slice(),list:list,
     s:one?[pt(best),null,null,null]:T.s,bonus:one?0:T.bonus,ct:T.ct,total:one?pt(best):T.total,note:one?null:T.note,manual:S.manual,
     ctr:c.ref?{tMax:c.ref.tMax,cbMax:c.ref.cbMax,n:inf.n,s:inf.s,ok:inf.ok}:null};
-  const i=CAR.findIndex(x=>x.d===td);if(i>=0)CAR.splice(i,1);
+  const i=CAR.findIndex(x=>x.d===td);if(i>=0){if(CAR[i].planId!==undefined)e.planId=CAR[i].planId;CAR.splice(i,1);}
   CAR.unshift(e);sv('carnet',CAR);
   archiveS(c.id);resetChronoQuiet();
   const r=calcRef(H);let nouveau=false;
@@ -1858,23 +1867,33 @@ function progInfo(e,prev){
 }
 const progLab={up:'Progression dans le tableau',down:'En retrait dans le tableau',same:'Stable dans le tableau',first:''};
 const progSym={up:'▲ ',down:'▼ ',same:'= ',first:''};
+/* association performance <-> plan : explicite (planId, null = aucun) ou, à défaut, même date */
+function planOfPerf(e){return e.planId!==undefined?(PLH.find(p=>p.id===e.planId)||null):(PLH.find(p=>p.d===e.d)||null);}
+let carView='perf';
+function setCarView(v){carView=v;renderSeances();}
+function assocPlan(ci,v){if(!CAR[ci])return;CAR[ci].planId=v===''?null:+v;sv('carnet',CAR);renderSeances();}
 function renderSeances(){
   const el=$('seList');if(!el)return;
-  const dates=[...new Set(CAR.map(e=>e.d).concat(PLH.map(q=>q.d)))].sort().reverse();
-  el.innerHTML=dates.length?dates.map(d=>{
-    const ci=CAR.findIndex(x=>x.d===d),e=CAR[ci],pi=PLH.findIndex(q=>q.d===d);
-    let h='<div class="cLine"><div class="cTop"><b>'+fdate(d)+'</b>'+(e?'<span class="small">'+modeLab(e.mode)+'</span>':'')+'</div>';
-    if(e){
-      const pr=progInfo(e,CAR[ci+1]);
-      h+='<div class="cMeta" style="margin-left:0">'+eList(e).map((x,i)=>'Sprint '+(i+1)+' : '+f2(x.t)+' s · '+x.cb+' CB').join('<br>')+'</div>';
-      h+='<div class="cMeta" style="margin-left:0;color:'+(pr.k==='up'?'#1F6B3A':pr.k==='down'?'#9B2C2C':'inherit')+'">'+progSym[pr.k]+(progLab[pr.k]?'<b>'+progLab[pr.k]+'</b><br>':'')+pr.txt+'</div>';
-      if(e.ctr)h+='<div class="cMeta" style="margin-left:0">Contrat : moins de '+f1(e.ctr.tMax)+' s et '+e.ctr.cbMax+' CB max · '+e.ctr.n+' essai'+(e.ctr.n>1?'s':'')+' · '+e.ctr.s+' réussite'+(e.ctr.s>1?'s':'')+(e.ctr.ok?' · <b>validé ✓</b>':'')+'</div>';
-    }
-    if(pi>=0){const q=PLH[pi];h+='<div class="cMeta" style="margin-left:0">Plan : '+planTotal(q)+' m · '+planFait(q)+' / '+planNb(q)+' faits</div><div class="cAct" style="margin-left:0"><button class="btn-s" onclick="planOpen('+pi+')">Rouvrir le plan</button> <button class="btn-s" onclick="planPDF('+pi+')">Envoyer</button></div>';}
-    if(e)h+='<div class="cAct" style="margin-left:0"><button class="btn-s warn" onclick="delCar('+ci+')" aria-label="Supprimer la performance">✕ performance</button></div>';
-    return h+'</div>';}).join(''):'<p class="small">Aucune séance enregistrée : nage dans Performance puis touche « Enregistrer mes performances ».</p>';
+  document.querySelectorAll('input[name="carView"]').forEach(r=>{r.checked=r.value===carView;});
+  const perfLine=(e,ci)=>{
+    const q=planOfPerf(e),pr=progInfo(e,CAR[ci+1]);
+    let h='<div class="cLine"><div class="cTop"><b>'+fdate(e.d)+'</b><span class="small">'+modeLab(e.mode)+'</span></div>';
+    h+='<div class="cMeta" style="margin-left:0">'+eList(e).map((x,i)=>'Sprint '+(i+1)+' : '+f2(x.t)+' s · '+x.cb+' CB').join('<br>')+'</div>';
+    h+='<div class="cMeta" style="margin-left:0;color:'+(pr.k==='up'?'#1F6B3A':pr.k==='down'?'#9B2C2C':'inherit')+'">'+progSym[pr.k]+(progLab[pr.k]?'<b>'+progLab[pr.k]+'</b><br>':'')+pr.txt+'</div>';
+    if(e.ctr)h+='<div class="cMeta" style="margin-left:0">Contrat : moins de '+f1(e.ctr.tMax)+' s et '+e.ctr.cbMax+' CB max · '+e.ctr.n+' essai'+(e.ctr.n>1?'s':'')+' · '+e.ctr.s+' réussite'+(e.ctr.s>1?'s':'')+(e.ctr.ok?' · <b>validé ✓</b>':'')+'</div>';
+    h+='<div class="assoc"><label for="as'+ci+'">Plan d\'entraînement associé</label><select id="as'+ci+'" onchange="assocPlan('+ci+',this.value)"><option value="">Aucun</option>'+PLH.map(p=>'<option value="'+p.id+'"'+(q===p?' selected':'')+'>'+fdate(p.d)+' · '+planTotal(p)+' m</option>').join('')+'</select></div>';
+    if(q)h+='<div class="cMeta" style="margin-left:0">Plan du '+fdate(q.d)+' : '+planTotal(q)+' m · '+planFait(q)+' / '+planNb(q)+' faits</div>';
+    return h+'<div class="cAct" style="margin-left:0">'+(q?'<button class="btn-s" onclick="planOpen('+PLH.indexOf(q)+')">Voir le plan</button> ':'')+'<button class="btn-s warn" onclick="delCar('+ci+')" aria-label="Supprimer la performance">✕ supprimer</button></div></div>';
+  };
+  const planLine=(q,pi)=>{
+    const ls=CAR.filter(e=>planOfPerf(e)===q);
+    return '<div class="cLine"><div class="cTop"><b>'+fdate(q.d)+'</b><span class="small">'+planTotal(q)+' m · '+planFait(q)+' / '+planNb(q)+' faits</span></div>'
+      +'<div class="cMeta" style="margin-left:0">'+(ls.length?'Associé à la performance du '+ls.map(e=>fdate(e.d)+' ('+modeLab(e.mode)+')').join(', '):'Sans performance associée')+'</div>'
+      +'<div class="cAct" style="margin-left:0"><button class="btn-s" onclick="planOpen('+pi+')">Rouvrir</button> <button class="btn-s" onclick="planPDF('+pi+')">Envoyer</button> <button class="btn-s warn" onclick="planDelH('+pi+')" aria-label="Supprimer le plan">✕</button></div></div>';
+  };
+  if(carView==='perf')el.innerHTML=CAR.length?CAR.map(perfLine).join(''):'<p class="small">Aucune performance enregistrée : nage dans Performance puis touche « Enregistrer mes performances ».</p>';
+  else el.innerHTML=PLH.length?PLH.slice().map((q,i)=>({q:q,i:i})).sort((a,b)=>b.q.d.localeCompare(a.q.d)).map(x=>planLine(x.q,x.i)).join(''):'<p class="small">Aucun plan enregistré : prépare ton plan dans l\'onglet Entraînement.</p>';
 }
-
 
 /* ---------- Exports : PDF (plan A4, carnet) et Excel ---------- */
 const pdfTxt=s=>String(s==null?'':s).replace(/→/g,'>').replace(/≈/g,'~').replace(/[’]/g,"'").replace(/[^\x20-\xFF\u0152\u0153]/g,'');
@@ -1954,49 +1973,53 @@ function carnetDoc(){
   let y=41;const chk=h=>{if(y+h>283){doc.addPage();y=16;}};
   const all=[];CAR.forEach(e=>eList(e).forEach(x=>all.push({t:+x.t,cb:+x.cb,p:scoreOf(e.sexe,x.t,x.cb)||0})));
   const best=all.length?all.reduce((b,x)=>x.p>b.p?x:b,all[0]):null;
-  [['Séances',String(new Set(CAR.map(e=>e.d).concat(PLH.map(q=>q.d))).size)],['Meilleur sprint',best?f2(best.t)+' s':'-',best?best.cb+' CB - '+best.p+' pts':''],['Contrats validés',String(nbOk())],['Points contrats',ptsContrats()+' pts']].forEach((c,i)=>{
+  [['Performances / plans',CAR.length+' / '+PLH.length],['Meilleur sprint',best?f2(best.t)+' s':'-',best?best.cb+' CB - '+best.p+' pts':''],['Contrats validés',String(nbOk())],['Points contrats',ptsContrats()+' pts']].forEach((c,i)=>{
     const x=M+i*46;fc(doc,PLt);doc.roundedRect(x,y,43,19,3,3,'F');tc(doc,PB);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(pdfTxt(c[1]),x+4,y+8.5);
     tc(doc,PGy);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(pdfTxt(c[0]),x+4,y+13);if(c[2])doc.text(pdfTxt(c[2]),x+4,y+16.8);});
   y+=26;
-  const dates=[...new Set(CAR.map(e=>e.d).concat(PLH.map(q=>q.d)))].sort().reverse();
-  if(!dates.length){tc(doc,PGy);doc.setFontSize(11);doc.text('Aucune séance enregistrée.',M,y);}
-  dates.forEach(d=>{
-    const ci=CAR.findIndex(x=>x.d===d),e=CAR[ci],pi=PLH.findIndex(q=>q.d===d),L=e?eList(e):[];
-    chk(e?30+L.length*5.8:40);fc(doc,PB);doc.roundedRect(M,y,182,8,2,2,'F');tc(doc,[255,255,255]);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.text(pdfTxt('Séance du '+fdate(d)),M+4,y+5.5);
-    if(e)pdfChip(doc,M+182-4-34,y+0.8,modeLab(e.mode),PT,34);
-    y+=11;
-    if(e){
-      const W=[14,34,24,36,28];let x0=M;
-      fc(doc,PLt);doc.rect(M,y,182,6,'F');tc(doc,PB);doc.setFont('helvetica','bold');doc.setFontSize(9);
-      ['Sprint','Temps','CB','Fréquence','Points'].forEach((h,i)=>{doc.text(h,M+3+W.slice(0,i).reduce((a,b)=>a+b,0),y+4.2);});y+=6;
-      const bp=Math.max(...L.map(x=>scoreOf(e.sexe,x.t,x.cb)||0));
-      L.forEach((x,i)=>{chk(6);const p=scoreOf(e.sexe,x.t,x.cb)||0,hi=p===bp&&L.length>1;
-        if(hi){fc(doc,[221,243,228]);doc.rect(M,y,182,5.8,'F');}
-        doc.setFont('helvetica',hi?'bold':'normal');doc.setFontSize(9.5);tc(doc,[30,30,30]);
-        [String(i+1),f2(x.t)+' s',String(x.cb),(x.cb*30/x.t).toFixed(1).replace('.',',')+' cy/min',p+' pts'].forEach((v,j)=>doc.text(pdfTxt(v),M+3+W.slice(0,j).reduce((a,b)=>a+b,0),y+4.1));
-        dc(doc,[225,232,238]);doc.setLineWidth(.15);doc.line(M,y+5.8,M+182,y+5.8);y+=5.8;});
-      y+=2.5;chk(14);
-      const pr=progInfo(e,CAR[ci+1]),pc=pr.k==='up'?PGr:pr.k==='down'?PRd:PGy;
-      fc(doc,pc);doc.roundedRect(M,y,182,7,2,2,'F');tc(doc,[255,255,255]);fc(doc,[255,255,255]);
-      if(pr.k==='up')doc.triangle(M+4,y+5.2,M+9,y+5.2,M+6.5,y+1.8,'F');else if(pr.k==='down')doc.triangle(M+4,y+1.8,M+9,y+1.8,M+6.5,y+5.2,'F');else doc.rect(M+4,y+2.6,5,1.1,'F'),doc.rect(M+4,y+4,5,1.1,'F');
-      doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(pdfTxt(pr.k==='first'?pr.txt:progLab[pr.k]+' - '+pr.txt),M+12,y+4.8);y+=9.5;
-      if(e.ctr){chk(8);doc.setFont('helvetica','normal');doc.setFontSize(9.5);tc(doc,[30,30,30]);
-        doc.text(pdfTxt('Contrat : moins de '+f1(e.ctr.tMax)+' s et '+e.ctr.cbMax+' CB max  |  '+e.ctr.n+' essai(s)  |  '+e.ctr.s+' réussite(s)'),M+1,y+4);
-        pdfChip(doc,M+182-30,y,e.ctr.ok?'VALIDÉ':'EN COURS',e.ctr.ok?PGr:PGy,30);y+=9;}
-    }
-    if(pi>=0){
-      const q=PLH[pi];chk(22);
-      doc.setFont('helvetica','bold');doc.setFontSize(10);tc(doc,PB);doc.text(pdfTxt("Plan d'entraînement : "+planTotal(q)+' m  |  '+planFait(q)+' / '+planNb(q)+' faits'),M+1,y+3);y+=5;
-      const R=[['Échauffement (obligatoire)',q.warm.L+' x 25 m','-',q.warm.done]].concat(q.items.map(it=>it.k==='val'?[VAL[it.m].t,VAL[it.m].d+' m','-',it.done]:[exOf(it).t,it.L+' x 25 m',(it.r||30)+' s',it.done]));
-      R.forEach((r,i)=>{chk(5.6);if(i%2){fc(doc,PLt);doc.rect(M,y,182,5.4,'F');}
-        doc.setFont('helvetica','normal');doc.setFontSize(8.5);tc(doc,[30,30,30]);
-        doc.text(pdfTxt(doc.splitTextToSize(pdfTxt(r[0]),112)[0]),M+2,y+3.9);doc.text(pdfTxt(r[1]),M+118,y+3.9);doc.text(pdfTxt(r[2]),M+148,y+3.9);
-        dc(doc,PB);doc.setLineWidth(.35);doc.rect(M+170,y+0.9,3.6,3.6);if(r[3]){doc.setFont('helvetica','bold');doc.text('x',M+171,y+3.9);}
-        y+=5.4;});
-      y+=3;
-    }
+  const bar=(txt,chip,col)=>{fc(doc,col||PB);doc.roundedRect(M,y,182,8,2,2,'F');tc(doc,[255,255,255]);doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.text(pdfTxt(txt),M+4,y+5.5);if(chip)pdfChip(doc,M+182-4-34,y+0.8,chip,PT,34);y+=11;};
+  const planBlock=(q,sub)=>{
+    chk(22);doc.setFont('helvetica','bold');doc.setFontSize(10);tc(doc,PB);
+    doc.text(pdfTxt("Plan d'entraînement"+(sub?' du '+fdate(q.d):'')+' : '+planTotal(q)+' m  |  '+planFait(q)+' / '+planNb(q)+' faits'),M+1,y+3);y+=5;
+    const R=[['Échauffement (obligatoire)',q.warm.L+' x 25 m','-',q.warm.done]].concat(q.items.map(it=>it.k==='val'?[VAL[it.m].t,VAL[it.m].d+' m','-',it.done]:[exOf(it).t,it.L+' x 25 m',(it.r||30)+' s',it.done]));
+    R.forEach((r,i)=>{chk(5.6);if(i%2){fc(doc,PLt);doc.rect(M,y,182,5.4,'F');}
+      doc.setFont('helvetica','normal');doc.setFontSize(8.5);tc(doc,[30,30,30]);
+      doc.text(pdfTxt(doc.splitTextToSize(pdfTxt(r[0]),112)[0]),M+2,y+3.9);doc.text(pdfTxt(r[1]),M+118,y+3.9);doc.text(pdfTxt(r[2]),M+148,y+3.9);
+      dc(doc,PB);doc.setLineWidth(.35);doc.rect(M+170,y+0.9,3.6,3.6);if(r[3]){doc.setFont('helvetica','bold');doc.text('x',M+171,y+3.9);}
+      y+=5.4;});
+    y+=3;
+  };
+  if(!CAR.length&&!PLH.length){tc(doc,PGy);doc.setFontSize(11);doc.text('Aucune séance enregistrée.',M,y);}
+  CAR.forEach((e,ci)=>{
+    const L=eList(e),q=planOfPerf(e);
+    chk(30+L.length*5.8);bar('Séance du '+fdate(e.d),modeLab(e.mode));
+    const W=[14,34,24,36,28];
+    fc(doc,PLt);doc.rect(M,y,182,6,'F');tc(doc,PB);doc.setFont('helvetica','bold');doc.setFontSize(9);
+    ['Sprint','Temps','CB','Fréquence','Points'].forEach((h,i)=>{doc.text(h,M+3+W.slice(0,i).reduce((a,b)=>a+b,0),y+4.2);});y+=6;
+    const bp=Math.max(...L.map(x=>scoreOf(e.sexe,x.t,x.cb)||0));
+    L.forEach((x,i)=>{chk(6);const p=scoreOf(e.sexe,x.t,x.cb)||0,hi=p===bp&&L.length>1;
+      if(hi){fc(doc,[221,243,228]);doc.rect(M,y,182,5.8,'F');}
+      doc.setFont('helvetica',hi?'bold':'normal');doc.setFontSize(9.5);tc(doc,[30,30,30]);
+      [String(i+1),f2(x.t)+' s',String(x.cb),(x.cb*30/x.t).toFixed(1).replace('.',',')+' cy/min',p+' pts'].forEach((v,j)=>doc.text(pdfTxt(v),M+3+W.slice(0,j).reduce((a,b)=>a+b,0),y+4.1));
+      dc(doc,[225,232,238]);doc.setLineWidth(.15);doc.line(M,y+5.8,M+182,y+5.8);y+=5.8;});
+    y+=2.5;chk(14);
+    const pr=progInfo(e,CAR[ci+1]),pc=pr.k==='up'?PGr:pr.k==='down'?PRd:PGy;
+    fc(doc,pc);doc.roundedRect(M,y,182,7,2,2,'F');tc(doc,[255,255,255]);fc(doc,[255,255,255]);
+    if(pr.k==='up')doc.triangle(M+4,y+5.2,M+9,y+5.2,M+6.5,y+1.8,'F');else if(pr.k==='down')doc.triangle(M+4,y+1.8,M+9,y+1.8,M+6.5,y+5.2,'F');else doc.rect(M+4,y+2.6,5,1.1,'F'),doc.rect(M+4,y+4,5,1.1,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(pdfTxt(pr.k==='first'?pr.txt:progLab[pr.k]+' - '+pr.txt),M+12,y+4.8);y+=9.5;
+    if(e.ctr){chk(8);doc.setFont('helvetica','normal');doc.setFontSize(9.5);tc(doc,[30,30,30]);
+      doc.text(pdfTxt('Contrat : moins de '+f1(e.ctr.tMax)+' s et '+e.ctr.cbMax+' CB max  |  '+e.ctr.n+' essai(s)  |  '+e.ctr.s+' réussite(s)'),M+1,y+4);
+      pdfChip(doc,M+182-30,y,e.ctr.ok?'VALIDÉ':'EN COURS',e.ctr.ok?PGr:PGy,30);y+=9;}
+    if(q)planBlock(q,q.d!==e.d);
+    else{chk(7);doc.setFont('helvetica','italic');doc.setFontSize(9);tc(doc,PGy);doc.text("Pas de plan d'entraînement associé à cette séance.",M+1,y+3);y+=6;}
     y+=4;
   });
+  const used=new Set(CAR.map(planOfPerf).filter(Boolean));
+  const orph=PLH.filter(q=>!used.has(q)).sort((a,b)=>b.d.localeCompare(a.d));
+  if(orph.length){
+    chk(40);bar("Plans d'entraînement sans performance associée",'',[110,125,140]);
+    orph.forEach(q=>{planBlock(q,true);y+=2;});
+  }
   if(C.length){chk(20);doc.setFont('helvetica','bold');doc.setFontSize(11);tc(doc,PB);doc.text('Contrats fixés',M,y+3);y+=7;
     C.forEach(c=>{chk(6);doc.setFont('helvetica','normal');doc.setFontSize(9.5);tc(doc,[30,30,30]);doc.text(pdfTxt('- '+(c.txt||'Contrat')+(c.ok?'  (validé)':'')),M+2,y+3);y+=5.5;});}
   pdfFoot(doc);return doc;
@@ -2152,14 +2175,22 @@ function renderObjectif(V){
   else{titre='Diminue tes CB';intro='Ton sprint n°'+n+' est le plus proche du chemin ('+best.d+' colonne'+pl+' à droite).';conseil='Pour t\'en rapprocher, diminue ton nombre de CB en gardant ta fréquence.';}
   bx.innerHTML='<div class="defiCard '+best.side+'"><div class="objT">'+titre+'</div>'+intro+'<br>'+conseil+'</div><button class="printbtn" style="width:100%;margin-top:10px" onclick="showTab(2)">Voir mon contrat du jour →</button>';
 }
+function fitBar(){
+  const w=$('barWrap'),t=w&&w.querySelector('.bmat');if(!t)return;
+  const avail=w.clientWidth-40-22;let cs=Math.floor(avail/20);cs=Math.max(17,Math.min(30,cs));
+  t.style.setProperty('--cs',cs+'px');t.style.setProperty('--cf',(cs>=26?12:cs>=21?10.5:cs>=18?9.5:9)+'px');
+  const tw=40+20*cs+21;t.style.setProperty('width',tw+'px','important');t.style.setProperty('max-width','none','important');
+  const old=$('barHint');if(old)old.remove();
+  if(w.scrollWidth>w.clientWidth+2)w.insertAdjacentHTML('afterend','<p id="barHint" class="small" style="margin:4px 0 0;text-align:center">← Fais glisser le tableau pour voir toutes les colonnes →</p>');
+}
 function drawPathArrow(){
   const w=$('barWrap'),svg=$('pathSvg');if(!w||!svg)return;
   const tb=w.querySelector('table');if(!tb||!tb.offsetWidth)return;
-  const wr=w.getBoundingClientRect(),r0=tb.rows[1],x=r0.cells[1].getBoundingClientRect().right-wr.left,y0=r0.getBoundingClientRect().top-wr.top;
-  svg.setAttribute('width',wr.width);svg.setAttribute('height',wr.height);
+  const wr=w.getBoundingClientRect(),r0=tb.rows[1],x=r0.cells[1].getBoundingClientRect().right-wr.left+w.scrollLeft,y0=r0.getBoundingClientRect().top-wr.top;
+  svg.setAttribute('width',Math.max(wr.width,w.scrollWidth));svg.setAttribute('height',wr.height);
   svg.innerHTML='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="12" stroke="#D6249F" stroke-width="3"/><polygon points="'+x+',1 '+(x-7)+',13 '+(x+7)+',13" fill="#D6249F"/><text x="'+(x+12)+'" y="11" class="pathTxt">Chemin de progression · 40 cycles/min</text>';
 }
-window.addEventListener('resize',()=>{if(!$('tab1').classList.contains('hidden'))drawPathArrow();});
+window.addEventListener('resize',()=>{if(!$('tab1').classList.contains('hidden')){fitBar();drawPathArrow();}});
 function renderBarMine(){
   if(!S.sexe){$('barMine').innerHTML='<p class="small">Choisis ton genre (fille ou garçon) dans ton profil pour voir le barème qui te correspond.</p>';return;}
   const F=S.sexe==='F',g=BAR[S.sexe],n=20,hits={};
@@ -2175,9 +2206,9 @@ function renderBarMine(){
     if(v===undefined)cl.push('nul');if(hh)cl.push('hit');else if(past[r+','+i])cl.push('past');
     if(inb){cl.push('in');if(i===r+PATH_L&&r+PATH_L>=0)cl.push('pl');if(i===r+PATH_R&&r+PATH_R<=n-1)cl.push('pr');if(r===0)cl.push('pt');if(r===n-1)cl.push('pb');}
     if(r<=n-2){if(i===r)cl.push('sc1');if(i===r+1)cl.push('sc2');}
-    return '<td'+(cl.length?' class="'+cl.join(' ')+'"':'')+(v===undefined?'':' style="background:'+(i===r?heatDeep(v):(inb?heat(v):heatDim(v)))+'"')+'>'+(hh?hh.map(x=>'<span class="badge">'+x+'</span>').join(''):(v===undefined?'':v))+'</td>';}).join('')+'</tr>').join('')+'</table><svg id="pathSvg" aria-hidden="true"></svg></div>';
-  if(Object.keys(hits).length)h+='<p class="small" style="margin-top:8px">Les pastilles 1 à 4 marquent tes sprints'+(Object.keys(past).length?' ; les anneaux, tes sprints des séances précédentes':'')+'.</p>';
-  $('barMine').innerHTML=h;drawPathArrow();renderObjectif(V);
+    return '<td'+(cl.length?' class="'+cl.join(' ')+'"':'')+(v===undefined?'':' style="background:'+(i===r?heatDeep(v):(inb?heat(v):heatDim(v)))+'"')+'>'+(hh?(hh.length>1?'<span class="badge" title="Sprints '+hh.join(', ')+'">×'+hh.length+'</span>':'<span class="badge">'+hh[0]+'</span>'):(v===undefined?'':v))+'</td>';}).join('')+'</tr>').join('')+'</table><svg id="pathSvg" aria-hidden="true"></svg></div>';
+  if(Object.keys(hits).length)h+='<p class="small" style="margin-top:8px">Les pastilles 1 à 4 marquent tes sprints'+(Object.values(hits).some(a=>a.length>1)?' (×n : plusieurs sprints dans la même case)':'')+(Object.keys(past).length?' ; les anneaux, tes sprints des séances précédentes':'')+'.</p>';
+  $('barMine').innerHTML=h;fitBar();drawPathArrow();renderObjectif(V);
 }
 
 /* ---------- Mode Enseignant / Coach ---------- */

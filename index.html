@@ -2287,7 +2287,7 @@ function coachCsv(){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='observations-multisprint.csv';document.body.appendChild(a);a.click();a.remove();toast('Tableau exporté');
 }
 
-const APP_BUILD='2026.12.05';
+const APP_BUILD='2026.12.06';
 /* ---------- Démarrage ---------- */
 renderPerf();majProfChip();if(!profilOK())openProfil();
 
@@ -2301,13 +2301,16 @@ let updReady=false,lastCheck=Date.now();
 const busy=()=>ph==='run'||ph==='rec'||ph==='pause';
 function hideUpd(){const b=document.getElementById('updBar');if(b)b.classList.add('hidden');}
 function applyUpdate(){if(busy()){toast('Termine ton sprint, puis mets à jour');return;}hideUpd();updReady=false;location.reload();}
-async function updateFound(){
-  /* le bandeau n'apparaît que si la version en cache est vraiment différente de celle qui tourne */
-  try{
-    const t=await (await fetch('index.html')).text(),m=t.match(/const APP_BUILD='([^']+)'/);
-    if(m&&m[1]===APP_BUILD){updReady=false;hideUpd();return;}
-  }catch(_){}
-  updReady=true;const b=document.getElementById('updBar');if(b)b.classList.remove('hidden');
+let touched=false;const launchAt=Date.now();
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{touched=true;},{once:true,passive:true}));
+function updateFound(){
+  updReady=true;
+  /* juste après l'ouverture, sans action de l'élève : on applique tout de suite (une seule fois par minute) */
+  if(!busy()&&!touched&&Date.now()-launchAt<15000){
+    const last=+sessionStorage.getItem('updReload')||0;
+    if(Date.now()-last>60000){sessionStorage.setItem('updReload',String(Date.now()));location.reload();return;}
+  }
+  const b=document.getElementById('updBar');if(b)b.classList.remove('hidden');
 }
 function checkUpdate(force){
   if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)return;
